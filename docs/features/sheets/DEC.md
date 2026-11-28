@@ -61,13 +61,13 @@ The scenarios below use fixture classes built by the tests (`factory newClass` a
 
 **Manual check.** None.
 
-## DEC-04: Class icons and comment tooltip (M)
+## DEC-04: Class icons (M)
 
-**Behaviour.** Each class shows its icon (`systemIconName`: test case, exception, trait, plain class…). Hovering a class shows the first three lines of its comment, or "There is no comment!".
+**Behaviour.** Each class shows its icon (`systemIconName`: test case, exception, trait, plain class…).
 
-**How to trigger.** Look at the class pane; hover a class.
+**How to trigger.** Look at the class pane.
 
-**Code.** `ClyClassIconTableDecorator class>>decorateMainTableCell:of:` looks the class up by name in the image (`Object environment at:`) and asks its `systemIconName`, so a remote class gets the icon of the local one. Its superclass `ClyClassTableDecorator class>>decorateTableCell:of:` sets the tooltip.
+**Code.** `ClyClassIconTableDecorator class>>decorateMainTableCell:of:` looks the class up by name in the image (`Object environment at:`) and asks its `systemIconName`, so a remote class gets the icon of the local one. Its superclass `ClyClassTableDecorator class>>decorateTableCell:of:` also sets a tooltip on the name (see the notes).
 
 **Edge cases.** A class not present locally gets the `Object` icon; a ring class (comment `content`).
 
@@ -75,11 +75,10 @@ The scenarios below use fixture classes built by the tests (`factory newClass` a
 
 **Scenarios.**
 - `DEC-04.a` Given a test case class and a plain class, then each shows its own system icon.
-- `DEC-04.b` Given a class with a five-line comment, then its tooltip shows the first three lines.
 
-**Manual check.** That the tooltip appears on hover.
+**Manual check.** None.
 
-**Notes.** The tooltip was not in the inventory; it is part of this feature.
+**Notes.** The code gives each class name a tooltip with the first three lines of its comment (or "There is no comment!"), but it never shows: you hovered a class for a long time on 2026-11-27 and got nothing (bug B-07). Whether the Spec browser shows such a tooltip is a separate decision.
 
 ## DEC-10: Bold on the class side (M)
 
@@ -108,8 +107,9 @@ The scenarios below use fixture classes built by the tests (`factory newClass` a
 **Existing tests.** None.
 
 **Scenarios.**
-- `DEC-13.a` Given a package extending a class of another package, when I select the class in the extending package, then the methods of the class's own package are in the extension colour.
+- `DEC-13.a` Given a package extending a class of another package, when I select the class in the extending package, then the methods of the class's own package are in the extension colour and the extension methods are in the normal colour.
 - `DEC-13.b` Given superclass methods shown, then an inherited method is in italic with its full name.
+- `DEC-13.c` Given a package extending a class of another package, when I select the class in its own package, then its own methods are in the normal colour and the extension methods are in the extension colour.
 
 **Manual check.** None.
 
