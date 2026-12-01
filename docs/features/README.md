@@ -226,8 +226,8 @@ In Pharo 15 the user-visible query browser is **`StMethodBrowser`** (NewTools, S
 | ID | Feature | Notes | Seen | Tier |
 |---|---|---|---|---|
 | QRY-01 | Senders / implementors / references from the browser open `StMethodBrowser` | Tabbed result window, scope drop-down, toolbar, columns Location / Selector / Package. **Not part of Calypso.** | click | — (exists) |
-| QRY-02 | `spawnQueryBrowserOn:` path (code search "class names containing it", unused-variable check, Scopes tool) | **Broken**: bug B-02. | click | M (fix) |
-| QRY-03 | `ClyQueryBrowserMorph` (old API `ClyOldMessageBrowserAdapter`, `browseBreakpoints`) | List + editor side by side, scope drop-down, Flat/Hier., Run all (n), all occurrences of the searched selector highlighted. | click | decision D-08 |
+| QRY-02 | Code search for classes: "class names / class comments containing it" in the editor | **Broken**: bug B-02 (also hits the Scopes tool). Where the classes are shown is to decide in E1. | click | M (fix) |
+| QRY-03 | `ClyQueryBrowserMorph`, opened only from code (`ClyOldMessageBrowserAdapter` and `browseBreakpoints` have no sender) | List + editor side by side, scope drop-down, Flat/Hier., Run all (n), all occurrences of the searched selector highlighted. | click | decision D-08 |
 
 ## 14. Live update (UPD)
 
@@ -268,7 +268,7 @@ Details and reproduction in the [walkthrough](walkthrough.md#bugs-found-during-t
 | Id | Bug |
 |---|---|
 | B-01 | After an edit conflict the tab loses its `*` and the status bar is duplicated; the `*` is also lost when the class of a dirty editor is removed (TAB-05.d) |
-| B-02 | `spawnQueryBrowserOn:` opens a debugger (`StMethodBrowser class` does not understand `#on:systemScope:`). To fix in E1: five callers crash, and the class searches need a place other than `StMethodBrowser` |
+| B-02 | `spawnQueryBrowserOn:` opens a debugger (`StMethodBrowser class` does not understand `#on:systemScope:`). To fix in E1: four callers reachable from the UI crash (QRY-02), and the class searches need a place other than `StMethodBrowser` |
 | B-04 | Debugger on right click in the empty area of the method pane or the method-group pane (CMD-01.d, CMD-01.e). The Spec browser opens no menu there |
 | B-05 | ⌘F (Find class) in the class pane lists every class of the image, not only the classes of the selected package (found by you, K-5). **To fix in the Spec browser**: list only the classes of the selected package(s) |
 | B-06 | Going back after clicking tabs by hand sometimes shows another tab than the one left, with no tab marked as selected (HIS-02.c) |
