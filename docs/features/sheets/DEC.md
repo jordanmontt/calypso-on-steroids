@@ -142,6 +142,38 @@ The scenarios below use fixture classes built by the tests (`factory newClass` a
 
 **Manual check.** That clicking an arrow opens the other methods. Checked 2026-11-30.
 
+## DEC-08: Deprecated items (P)
+
+**Behaviour.** Deprecated methods, and the deprecated group, are struck out.
+
+**Code.** `ClyDeprecatedItemTableDecorator` (for items marked `ClyDeprecatedItemTag`, registered for every system browser context), `ClyDeprecatedMethodsQuery>>decorateMethodGroupTableCell:of:`.
+
+**Existing tests.** None on the style.
+
+**Scenarios.**
+- `DEC-08.a` Given a method sending `deprecated:`, then it is struck out.
+
+**Manual check.** None.
+
+**Notes.** The inventory says "packages, groups, methods": the decorator applies to any item marked deprecated; in the image only methods and the deprecated group are marked.
+
+## DEC-09: Method markers (P)
+
+**Behaviour.** Methods show an icon for a flag (tooltip "Method has a flag"), a halt ("halt call inside method", only without a breakpoint), an FFI call, and a method coming from a trait (only when the selected class is not the trait itself). Methods using undeclared variables are in red.
+
+**Code.** `ClyFlagMethodTableDecorator` (priority 900), `ClyHaltMethodTableDecorator` (900), `ClyFFIMethodTableDecorator`, `ClyTraitMethodDecorator` (200, `wantsDecorateTableCellInContext:` checks the defining trait), `ClyUndeclaredMethodTableDecorator`. Each registered by its plugin on `ClyMethod`.
+
+**Edge cases.** A method with a flag and a halt: both have priority 900, so the order between them decides (not pinned).
+
+**Existing tests.** None on the icons.
+
+**Scenarios.**
+- `DEC-09.a` Given a method sending `flag:`, then it shows the flag icon.
+- `DEC-09.b` Given a class using a trait, then the trait's methods show the trait icon; selecting the trait itself, they do not.
+- `DEC-09.c` Given a method referring to an undeclared variable, then it is in red.
+
+**Manual check.** None.
+
 ## DEC-10: Bold on the class side (M)
 
 **Behaviour.** On the class side, the method groups, the "all methods" group and the variables are in bold, so the user sees at once which side they browse.
@@ -156,6 +188,29 @@ The scenarios below use fixture classes built by the tests (`factory newClass` a
 **Manual check.** None.
 
 **Notes.** The methods themselves are not in bold: the inventory's "method groups and methods" (class comment) is wrong for methods.
+
+## DEC-11: "See class side" button (P)
+
+**Behaviour.** A protocol or method named "see class side" (or "seeClassSide") shows a forward button that switches the browser to the class side.
+
+**Code.** `ClyClassSideLinkTableDecorator` (priority 100000, replaces the definition icon), with `ClySwitchToClassSideCommand`; registered for protocol groups and full browser method contexts.
+
+**Existing tests.** None.
+
+**Scenarios.**
+- `DEC-11.a` Given a class with a protocol `see class side`, when I click its button, then the browser shows the class side.
+
+**Manual check.** None.
+
+## DEC-12: Critique rows (P)
+
+**Behaviour.** In the critiques table of a method editor (EDT-12), each critique shows its severity icon, rows alternate background colours, and critiques offer their commands as table icons.
+
+**Code.** `ClyCritiquesTableDecorator` (with `ClyCriticBrowserPlugin`), registered in `ReAbstractCritique class>>calypsoSystemPluginsCriticBrowserCommandsIn:`.
+
+**Existing tests.** None.
+
+**Scenarios.** Covered by EDT-12 (the critiques of an editor).
 
 ## DEC-13: Extensions and inherited methods in the class and method panes (M)
 
