@@ -1,6 +1,6 @@
 # FLT: filtering and search
 
-Status: **draft**, to review. Code read on Pharo 15 (sources `b7a73b3`), 2026-11-27.
+Status: **reviewed** 2026-11-30 (manual checks done for FLT-01, 02; FLT-04 to do). Code read on Pharo 15 (sources `b7a73b3`), 2026-11-27.
 
 How the user narrows a pane to the items they look for. Two FastTable functions do it, and a table has one or the other: a **filter** (a field under the pane that hides the rows that do not match) or a **search** (type in the pane: a floating field selects the first match). Calypso gives a filter to the package and class panes, and leaves the search, FastTable's default, to the method-group and method panes.
 
@@ -72,3 +72,21 @@ How the user narrows a pane to the items they look for. Two FastTable functions 
 
 **Notes.** If the test shows the selection is lost, the scenario becomes a bug (expected failure on Morphic), to discuss with you.
 
+
+## FLT-04: Enter and Escape in filter fields (P)
+
+**Behaviour.** Not found in the code: the filter field is a plain auto-accepting text field (`FTFieldFunction>>initializeMorph`), and FastTable ignores Escape for a filter whose field is always shown (`FTFilterFunction>>keyDown:` returns early when `isExplicit`). The arrow, Home and End keys move the cursor in the field when it has the focus (`FTTableMorph>>initializeKeyBindings`).
+
+**Scenarios.** To write once checked by hand.
+
+**Manual check.** Type in the class filter, then press Enter, then Escape; note what happens to the field, the list and the focus.
+
+## FLT-05: Query browser filter (P)
+
+**Behaviour.** In Calypso's query browser, the filter matches what each row shows (method, class or comment), and a text written as a one-argument block (`[ :each | each linesOfCode > 10 ]`) filters by evaluating it on each item.
+
+**Code.** `ClyQueryBrowserMorph>>initializeNavigationViews` (`enableFilter: ClyQueryBrowserFilter`), `ClyQueryBrowserFilter>>matches:`, `createBlockFromPattern`.
+
+**Existing tests.** `ClyQueryBrowserFilterTest`.
+
+**Scenarios.** None until D-08: if `ClyQueryBrowserMorph` is retired for NewTools' `StMethodBrowser`, this feature goes with it.

@@ -1,6 +1,6 @@
 # DEC: table decorations
 
-Status: **draft**, to review. Code read on Pharo 15 (sources `b7a73b3`), 2026-11-27.
+Status: **reviewed** 2026-11-30 (manual checks done for DEC-02, 07). Code read on Pharo 15 (sources `b7a73b3`), 2026-11-27.
 
 The icons, buttons, fonts and colours of the rows in the four panes and in the other Calypso tables. They tell the user what an item is (a test class, an extension, an abstract method) before they click it. Refactoring R-03 changes this code most: today each decorator changes the cell morph directly, so a Spec table cannot reuse them; R-03 turns them into descriptions (an icon, an emphasis, a colour, a button) that any table can render.
 
