@@ -276,6 +276,7 @@ Details and reproduction in the [walkthrough](walkthrough.md#bugs-found-during-t
 | B-07 | A class name never shows its tooltip, although the code sets one (DEC-04). Whether the Spec browser shows a class tooltip is to decide |
 | B-08 | Running a parameterised test class does not run its whole matrix (DEC-02.c). The Spec browser must run it |
 | B-09 | Invert hierarchy cannot be undone by inverting again (MGP-11.c) |
+| B-10 | ⌘T on a covered method that is not a test opens the Debug Points menu instead of running its tests (MTH-04.b) |
 
 ## Dropped features
 
