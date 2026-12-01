@@ -176,18 +176,16 @@ The scenarios below use fixture classes built by the tests (`factory newClass` a
 
 ## DEC-10: Bold on the class side (M)
 
-**Behaviour.** On the class side, the method groups, the "all methods" group and the variables are in bold, so the user sees at once which side they browse.
+**Behaviour.** On the class side, the method groups, the "all methods" group, the variables and the methods are in bold, so the user sees at once which side they browse.
 
-**Code.** `ClyClassSideBoldTableDecorator` (when the browser's `metaLevelScope` is `ClyClassSideScope`), registered for method groups (`ClyFullBrowserMethodGroupContext`) and variables (`ClyFullBrowserVariableContext`); `ClyAllMethodGroup>>decorateTableCell:of:` does the same for its own row.
+**Code.** `ClyClassSideBoldTableDecorator` (when the browser's `metaLevelScope` is `ClyClassSideScope`), registered for method groups (`ClyFullBrowserMethodGroupContext`), variables (`ClyFullBrowserVariableContext`) and methods (`ClyFullBrowserMethodContext`); `ClyAllMethodGroup>>decorateTableCell:of:` does the same for its own row.
 
 **Existing tests.** None.
 
 **Scenarios.**
-- `DEC-10.a` Given a class, when I switch to the class side, then the method groups are in bold; back on the instance side, they are not.
+- `DEC-10.a` Given a class, when I switch to the class side, then the method groups and the methods are in bold; back on the instance side, they are not.
 
 **Manual check.** None.
-
-**Notes.** The methods themselves are not in bold: the inventory's "method groups and methods" (class comment) is wrong for methods.
 
 ## DEC-11: "See class side" button (P)
 
