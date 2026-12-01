@@ -1,6 +1,6 @@
 # FLT: filtering and search
 
-Status: **reviewed** 2026-11-30 (manual checks done for FLT-01, 02; FLT-04 to do). Code read on Pharo 15 (sources `b7a73b3`), 2026-11-27.
+Status: **reviewed** 2026-11-30 (manual checks done for FLT-01, 02, 04). Code read on Pharo 15 (sources `b7a73b3`), 2026-11-27.
 
 How the user narrows a pane to the items they look for. Two FastTable functions do it, and a table has one or the other: a **filter** (a field under the pane that hides the rows that do not match) or a **search** (type in the pane: a floating field selects the first match). Calypso gives a filter to the package and class panes, and leaves the search, FastTable's default, to the method-group and method panes.
 
@@ -75,11 +75,13 @@ How the user narrows a pane to the items they look for. Two FastTable functions 
 
 ## FLT-04: Enter and Escape in filter fields (P)
 
-**Behaviour.** Not found in the code: the filter field is a plain auto-accepting text field (`FTFieldFunction>>initializeMorph`), and FastTable ignores Escape for a filter whose field is always shown (`FTFilterFunction>>keyDown:` returns early when `isExplicit`). The arrow, Home and End keys move the cursor in the field when it has the focus (`FTTableMorph>>initializeKeyBindings`).
+**Behaviour.** Enter and Escape do nothing in a filter field (checked by hand). The code agrees: the filter field is a plain auto-accepting text field (`FTFieldFunction>>initializeMorph`), and FastTable ignores Escape for a filter whose field is always shown (`FTFilterFunction>>keyDown:` returns early when `isExplicit`). The arrow, Home and End keys move the cursor in the field when it has the focus (`FTTableMorph>>initializeKeyBindings`).
 
-**Scenarios.** To write once checked by hand.
+**Scenarios.** None: there is no behaviour to pin.
 
-**Manual check.** Type in the class filter, then press Enter, then Escape; note what happens to the field, the list and the focus.
+**Manual check.** Type in the class filter, then press Enter, then Escape; note what happens to the field, the list and the focus. Checked 2026-11-30: nothing happens.
+
+**Notes.** To decide for the Spec browser: keep the keys inert, or give them a role (for example Escape clears the filter).
 
 ## FLT-05: Query browser filter (P)
 
