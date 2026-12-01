@@ -268,15 +268,14 @@ Details and reproduction in the [walkthrough](walkthrough.md#bugs-found-during-t
 | Id | Bug |
 |---|---|
 | B-01 | After an edit conflict the tab loses its `*` and the status bar is duplicated; the `*` is also lost when the class of a dirty editor is removed (TAB-05.d) |
-| B-02 | `spawnQueryBrowserOn:` opens a debugger (`StMethodBrowser class` does not understand `#on:systemScope:`) |
-| B-03 | Duplicate method-creation tab after running tests from a class icon |
-| B-04 | Debugger on right click in the empty area of the method pane |
+| B-02 | `spawnQueryBrowserOn:` opens a debugger (`StMethodBrowser class` does not understand `#on:systemScope:`). To fix in E1: five callers crash, and the class searches need a place other than `StMethodBrowser` |
+| B-04 | Debugger on right click in the empty area of the method pane or the method-group pane (CMD-01.d, CMD-01.e). The Spec browser opens no menu there |
 | B-05 | ⌘F (Find class) in the class pane lists every class of the image, not only the classes of the selected package (found by you, K-5). **To fix in the Spec browser**: list only the classes of the selected package(s) |
 | B-06 | Going back after clicking tabs by hand sometimes shows another tab than the one left, with no tab marked as selected (HIS-02.c) |
-| B-07 | A class name never shows its tooltip, although the code sets one (DEC-04). Whether the Spec browser shows a class tooltip is to decide |
 | B-08 | Running a parameterised test class does not run its whole matrix (DEC-02.c). The Spec browser must run it |
 | B-09 | Invert hierarchy cannot be undone by inverting again (MGP-11.c) |
 | B-10 | ⌘T on a covered method that is not a test opens the Debug Points menu instead of running its tests (MTH-04.b) |
+| B-11 | ⌘H,⌘J (Jump to test method) cannot be typed: ⌘H opens the hierarchical implementors at once (CMD-02.b). The Spec browser gives the two commands keys that do not collide |
 
 ## Dropped features
 
