@@ -60,6 +60,7 @@ The complete menu of each context is compared by C3.
 - `CMD-02.a` Given a method selected, when I type ⌘N, then its senders are shown.
 - `CMD-02.b` Given method `m` of class A, and test class ATest with `testM`, when I select `m` and type ⌘H then ⌘J, then `ATest>>testM` is shown (`ClyJumpToTestMethodCommand`, which creates the test method when it is missing). Today ⌘H runs Hierarchical implementors at once (bug B-11): an expected failure on Morphic.
 - `CMD-02.c` Given a class selected, when I type ⌘T, then the class refactorings menu opens.
+- `CMD-02.d` Given a method selected, when I type ⌘H, then its hierarchical implementors are shown (with `CMD-02.b`, it pins that both keys work).
 
 **Manual check.** Real key presses (T-09): ⌘N and ⌘H,⌘J on a method, ⌘T on a class. Checked 2026-12-01: ⌘N and ⌘T work; ⌘H,⌘J cannot be typed, ⌘H opens the hierarchical implementors as soon as it is pressed (B-11).
 
@@ -78,3 +79,54 @@ The complete menu of each context is compared by C3.
 **Scenarios.** Covered by BRW-12 and C3.
 
 **Notes.** Not tried by the spike: still Morphic.
+
+## CMD-04: Table icons (P)
+
+**Behaviour.** Commands declared as table icons show a button in the row of each item they can run on: run tests (DEC-02), run class scripts (MTH-05), the critique actions (DEC-12). Unlike other interactions, they are applied by ascending priority.
+
+**Code.** `ClyCommandBasedTableDecorator` (`ClyCommandRegistry>>activatorsOf:inContext:`), `ClyCommand>>decorateTableCell:using:`; `ClyCommandRegistry>>sortBlockOf:`.
+
+**Scenarios.** Covered by `DEC-02.a`, `DEC-02.b`, `MTH-05.a`.
+
+## CMD-05: Clicks and double clicks (P)
+
+**Behaviour.** A double click runs the first double-click command that can run on the item: on a class, Browse (spawns a browser, CLS-11); on a protocol, Show in method browser; on a live variable (a class variable, or an instance variable of the class side), Inspect value. Any other item, an instance variable included, falls back to Browse: a new browser opens on the selected class. No command is declared for a single click. In editors, a click in the left bar opens its menu (debug points), a double click adds a breakpoint (EDT).
+
+**Code.** Declarations: `ClySpawnFullBrowserCommand` on `ClyFullBrowserContext` (priority 0), `ClyShowGroupsInMethodBrowserCommand` on method groups and `SycInspectVariableValueCommand` on variables (priority 10000; it runs only when `isLive`). `ClyQueryViewMorph>>triggerDoubleClickCommands` and `triggerClickCommands` (`ClyCommandRegistry>>executeFirstCommandOf:inContext:`); `ClyMouseInteractionHandler>>handleEvent:from:` (left bar); catalogue `doubleClick`, `textLeftBarClick`, `textLeftBarDoubleClick`.
+
+**Existing tests.** None.
+
+**Scenarios.**
+- `CMD-05.a` Given a protocol, when I double-click it, then a method browser opens with its methods.
+- `CMD-05.b` Given a class variable in "Vars" mode, when I double-click it, then an inspector opens on its value.
+- `CMD-05.c` Given an instance variable in "Vars" mode, when I double-click it, then a new browser opens on its class.
+
+The class double click is `CLS-11`.
+
+**Manual check.** The double clicks themselves (T-09). Checked 2026-12-01: a protocol opens the method browser; an instance variable (`StFileBrowserBookmark>>icon`) opens a new browser on the class; a class variable opens an inspector.
+
+## CMD-06: Drag and drop (P)
+
+**Behaviour.** Dragging items carries the drop commands declared for them; a row accepts the drop when one of those commands is declared for its kind of item and can run there, and the first such command runs. Hovering a collapsed row during a drag expands it after a delay (PKG-07). The ten drops: classes on a package, tag or "Uncategorized" (PKG-07); methods on a class, a package, a protocol, an extension group or "instance side" (MTH-07, PKG-08, MGP-08); protocols on a class or a package (MGP-09, PKG-08).
+
+**Code.** `ClyQueryViewMorph>>createDragPassengerFor:`, `wantsDropPassenger:at:`; `ClyDragPassenger` (`canBeDroppedInContext:`, `dropInContext:`); `ClyDropCommandEntry` (`dropAnchor`); `ClyCommand>>dropContext`.
+
+**Scenarios.** Covered by `PKG-07.a`, `PKG-08.a`, `MGP-08.a`, `MGP-08.b`, `MGP-09.a`, `MTH-07.a`.
+
+**Notes.** Not tried by the spike: still Morphic.
+
+## CMD-07: Tab actions (P)
+
+**Behaviour.** TAB-07.
+
+**Scenarios.** Covered by `TAB-07.a` and `TAB-07.b`.
+
+## CMD-08: Open a sub-menu from a key or a tab action (P)
+
+**Behaviour.** A shortcut or a tab action can open one sub-menu of the context menu on its own, as a pop-up: ⌘T opens Refactorings on a class, and the source code menu in an editor (on a method, ⌘T is shared with the run-tests commands and Debug Points: MTH-04, B-10); the red "!" tab action of a class opens its refactorings (TAB-07). The pop-up holds the same commands as the sub-menu, and nothing opens when it would be empty. The sub-menu in the context menu shows the keys that open it.
+
+**Code.** `ClyCommandInteraction>>addMenuOf:key:`; `ClyOpenMenuGroupCommand>>execute` (`prepareToOpenIn:`, `createMenu`, `invokeModal`); `ClyCommandRegistry>>shortcutsOpeningGroup:inContext:`.
+
+**Scenarios.** `CMD-02.c`, `CMD-01.b`.
+
+**Notes.** The pop-up is a modal Morphic menu opened on the tool: the spike lists it as needing a Spec version.
