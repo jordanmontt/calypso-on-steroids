@@ -99,7 +99,7 @@ The scenarios below use fixture classes built by the tests (`factory newClass` a
 
 **Manual check.** None.
 
-**Notes.** The code gives each class name a tooltip with the first three lines of its comment (or "There is no comment!"), but it never shows: you hovered a class for a long time on 2026-11-27 and got nothing (bug B-07). Whether the Spec browser shows such a tooltip is a separate decision.
+**Notes.** The code gives each class name a tooltip with the first three lines of its comment (or "There is no comment!"), but it never shows: you hovered a class for a long time on 2026-11-27 and got nothing. Dropped (decided with you on 2026-12-01): the Spec browser has no class tooltip.
 
 ## DEC-05: Abstract classes and methods (P)
 

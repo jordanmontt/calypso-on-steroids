@@ -143,7 +143,7 @@ Throw-away code on branches that are never merged. Each ends with a note in `doc
 ### E1. Calypso bug fixes (first Pharo PRs)
 
 - **Why.** The four bugs found (B-01..B-05) are small, real, and fixing them first teaches us the Pharo contribution path (issue, PR, CI, review, merge timing) on low-risk changes, before the larger refactorings.
-- **What.** One Pharo issue + PR per bug, each with a test: B-04 (`canBeExecuted` on empty selection, a one-line guard and a test), B-02 (route `spawnQueryBrowserOn:` users to `StMethodBrowser`, or decide per D-08), B-01 (status bar rebuilt instead of appended on update), B-03 (duplicate creation tab).
+- **What.** One Pharo issue + PR per bug, each with a test: B-04 (`canBeExecuted` on empty selection, a one-line guard and a test), B-02 (route `spawnQueryBrowserOn:` users to `StMethodBrowser`, or decide per D-08), B-01 (status bar rebuilt instead of appended on update).
 - **Produces.** Up to four Pharo PRs, listed in `docs/upstream.md`.
 - **Done when.** The PRs are open and reviewed (merging may take longer; it does not block coding).
 - **Effort.** 0.5–1.5 days each.

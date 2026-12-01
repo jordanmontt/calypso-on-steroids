@@ -15,7 +15,7 @@ Steps of [before-coding.md](before-coding.md). Updated in the commit that starts
 | B2 CI on the latest Pharo 15 | done 2026-11-23, green on every push since | `5a5c6de` |
 | B3 Driver spike S-5 | done 2026-11-23 | `512c364`, `3d53a63`, `be96c4c`, `c04f24b` |
 | B4 Command catalogue generator and check | done 2026-11-23; the board generator moved to C1, the screenshot harness dropped | `fafa99c`, `a9c0091`, `01001c3`, `7518748` |
-| C1 Feature sheets per area, and the board generator with the first sheet | **in progress**: TAB, EDT, SEL, HIS, PKG, CLS, DEC, FLT, MGP and MTH reviewed, board generated; CMD next | `0231fd0`, `a8fb5a0`, `6f6f369`, `269c045`, `9e68fd7` |
+| C1 Feature sheets per area, and the board generator with the first sheet | **in progress**: TAB, EDT, SEL, HIS, PKG, CLS, DEC, FLT, MGP, MTH and CMD reviewed, board generated; BRW, QRY and UPD next | `0231fd0`, `a8fb5a0`, `6f6f369`, `269c045`, `9e68fd7` |
 | C2 Morphic driver and first scenarios | **in progress**: the driver, and the SEL, HIS and TAB scenarios green (PR 0.7 merged); the DEC and FLT scenarios next | `cb8c64f` … `ae02d54` |
 | C3 Command placement parity | not started (needs B4) | — |
 | D1 Spikes S-1..S-4 | not started | — |
@@ -40,7 +40,7 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | HIS | 4 | 2 | 2 | 0 | reviewed 2026-11-24 | 11 | 11 | 1 of 1 |
 | TAB | 14 | 9 | 5 | 0 | reviewed 2026-11-23 | 29 | 29 | 4 of 4 |
 | EDT | 17 | 10 | 7 | 0 | reviewed 2026-11-24 | 34 | 0 | 7 of 7 |
-| CMD | 10 | 5 | 5 | 0 | — | — | — | — |
+| CMD | 10 | 5 | 5 | 0 | reviewed 2026-12-01 | 14 | 0 | 4 of 4 |
 | DEC | 13 | 5 | 8 | 0 | reviewed 2026-11-30 | 22 | 0 | 2 of 2 |
 | FLT | 5 | 3 | 2 | 0 | reviewed 2026-11-30 | 8 | 0 | 3 of 3 |
 | QRY | 1 | 1 | 0 | 0 | — | — | — | — |
@@ -169,6 +169,21 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | EDT-15 | M | 2 | 0 | — |
 | EDT-16 | P | 1 | 0 | — |
 | EDT-17 | P | 1 | 0 | — |
+
+### CMD
+
+| Feature | Tier | Scenarios | With a test | Manual check |
+|---|---|---:|---:|---|
+| CMD-01 | M | 5 | 0 | done |
+| CMD-02 | M | 4 | 0 | done |
+| CMD-03 | M | 0 | 0 | — |
+| CMD-04 | P | 0 | 0 | — |
+| CMD-05 | P | 3 | 0 | done |
+| CMD-06 | P | 0 | 0 | — |
+| CMD-07 | P | 0 | 0 | — |
+| CMD-08 | P | 0 | 0 | — |
+| CMD-09 | M | 0 | 0 | done |
+| CMD-10 | M | 2 | 0 | — |
 
 ### DEC
 
