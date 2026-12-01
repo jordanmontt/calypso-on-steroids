@@ -1,6 +1,6 @@
 # CMD: commands and interactions
 
-Status: **draft**, to review. Code read on Pharo 15 (sources `b7a73b3`), 2026-12-01.
+Status: **reviewed** 2026-12-01 (manual checks done for CMD-01, 02, 05, 09). Code read on Pharo 15 (sources `b7a73b3`), 2026-12-01.
 
 How the user reaches what the browser can do: context menus, shortcuts, the toolbar, table icons, clicks, drag and drop and tab actions. What each command does belongs to its area (a class command in CLS, a method command in MTH); this sheet keeps the rules that decide where a command shows and which one runs. The 397 declared entries are listed in the [command catalogue](../command-catalogue.md), and the parity check C3 compares them, one by one, with what a browser shows.
 
@@ -130,3 +130,41 @@ The class double click is `CLS-11`.
 **Scenarios.** `CMD-02.c`, `CMD-01.b`.
 
 **Notes.** The pop-up is a modal Morphic menu opened on the tool: the spike lists it as needing a Spec version.
+
+## CMD-09: Refactoring preview and failures (M)
+
+**Behaviour.**
+- Some refactorings show a preview of their changes before applying them (generate or abstract all accessors, generate lazy accessors, realize class, migrate class references): OK applies the selected changes, Cancel applies nothing; with no change, an alert says so.
+- When a command fails: a refactoring error is shown as a message and nothing changes; a refactoring warning asks for confirmation and goes on when the user agrees; a command aborted on purpose says nothing; any other error is not caught (a debugger opens).
+
+**Code.** `ClyCommand>>execute` (`prepareFullExecution`, `isComplexRefactoring`, `executeComplexRefactoring` with `SycRefactoringPreviewPresenter`, `processCommandFailure:`); `ClyToolContext>>processFailure:of:`; `notifyUserOfCommand:` in `Exception`, `RBRefactoringError` (`InformativeNotification`), `RBRefactoringWarning` (`ConfirmationRequest`), `CmCommandAborted`.
+
+**Existing tests.** None in the browser.
+
+**Scenarios.** None: the browser does not test the refactorings, and the preview is a modal dialog, checked by hand.
+
+**Manual check.** On a class with instance variables, "Generate accessors" from the group menu: the preview opens; Cancel changes nothing; OK adds the accessors. Checked 2026-12-01.
+
+**Notes.** The other refactorings, rename included, check their changes and talk to the user through their own drivers, in the refactoring engine, which is the intended design: renaming a method to an existing selector shows the rename driver's dialog ("There are potential breaking changes!", checked 2026-12-01). The failure rules above describe today's browser; no command is known that still reaches them, so the Spec browser does not need its own failure handling for refactorings.
+
+## CMD-10: Commands declared by other packages (M)
+
+**Behaviour.** Any package can add commands to any anchor with its own `<calypsoCommands>` method; they appear at once, without restarting the browser. A package can also hide a command declared by another one (`remove:`, `removeMenuOf:`) or give it other keys (`rebind:to:`, `rebindMenuOf:to:`); these overrides apply after all the declarations of the anchor, whatever the order of the methods.
+
+**Code.** `ClyCommandMap>>collectDeclarations`, `ClyCommandInteraction>>remove:`, `rebind:to:`, `overrideEntriesSuchThat:with:`, `applyOverrides`; `ClyCommandRegistry class>>ensureSystemSubscription`, `handleMethodChange:`, `handleClassChange:` (reset).
+
+**Existing tests.** `ClyCommandMapTest`, `ClyCommandRegistryTest`.
+
+**Scenarios.**
+- `CMD-10.a` Given a method selected, when a package declares a new context menu command on `ClyMethod`, then the method's menu shows it; when the declaration is removed, it no longer does.
+- `CMD-10.b` Given a package that rebinds a method command to other keys, then typing the new keys runs it and the menu shows them.
+
+**Manual check.** None.
+
+**Notes.** The shortcuts browser of NewTools lists Calypso's shortcuts from these entries (`ClyShortcutCommandEntry>>action`).
+
+## CMD-11: Legacy class annotations (dropped)
+
+**Behaviour.** Commands placed by class annotations (`Commander-Calypso-Compatibility`, deprecated) are still shown while that package is loaded (`ClyCommandRegistry>>legacyAnnotationsOf:`).
+
+**Scenarios.** None: dropped from the Spec browser.
