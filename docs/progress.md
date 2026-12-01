@@ -15,7 +15,7 @@ Steps of [before-coding.md](before-coding.md). Updated in the commit that starts
 | B2 CI on the latest Pharo 15 | done 2026-11-23, green on every push since | `5a5c6de` |
 | B3 Driver spike S-5 | done 2026-11-23 | `512c364`, `3d53a63`, `be96c4c`, `c04f24b` |
 | B4 Command catalogue generator and check | done 2026-11-23; the board generator moved to C1, the screenshot harness dropped | `fafa99c`, `a9c0091`, `01001c3`, `7518748` |
-| C1 Feature sheets per area, and the board generator with the first sheet | **in progress**: TAB, EDT, SEL, HIS, PKG, CLS, DEC and FLT reviewed, board generated; MGP and MTH next | `0231fd0`, `a8fb5a0`, `6f6f369`, `269c045`, `9e68fd7` |
+| C1 Feature sheets per area, and the board generator with the first sheet | **in progress**: TAB, EDT, SEL, HIS, PKG, CLS, DEC, FLT, MGP and MTH reviewed, board generated; CMD next | `0231fd0`, `a8fb5a0`, `6f6f369`, `269c045`, `9e68fd7` |
 | C2 Morphic driver and first scenarios | **in progress**: the driver, and the SEL, HIS and TAB scenarios green (PR 0.7 merged); the DEC and FLT scenarios next | `cb8c64f` … `ae02d54` |
 | C3 Command placement parity | not started (needs B4) | — |
 | D1 Spikes S-1..S-4 | not started | — |
@@ -34,15 +34,15 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | BRW | 11 | 9 | 2 | 0 | — | — | — | — |
 | PKG | 11 | 7 | 4 | 0 | reviewed 2026-11-25 | 10 | 0 | 3 of 3 |
 | CLS | 11 | 8 | 3 | 0 | reviewed 2026-11-25 | 10 | 0 | 2 of 3 |
-| MGP | 11 | 6 | 5 | 0 | — | — | — | — |
-| MTH | 8 | 4 | 4 | 0 | — | — | — | — |
+| MGP | 11 | 6 | 5 | 0 | reviewed 2026-11-30 | 26 | 0 | 3 of 3 |
+| MTH | 8 | 4 | 4 | 0 | reviewed 2026-11-30 | 7 | 0 | 3 of 3 |
 | SEL | 6 | 5 | 1 | 0 | reviewed 2026-11-24 | 14 | 14 | 3 of 3 |
 | HIS | 4 | 2 | 2 | 0 | reviewed 2026-11-24 | 11 | 11 | 1 of 1 |
 | TAB | 14 | 9 | 5 | 0 | reviewed 2026-11-23 | 29 | 29 | 4 of 4 |
 | EDT | 17 | 10 | 7 | 0 | reviewed 2026-11-24 | 34 | 0 | 7 of 7 |
 | CMD | 10 | 5 | 5 | 0 | — | — | — | — |
 | DEC | 13 | 5 | 8 | 0 | reviewed 2026-11-30 | 22 | 0 | 2 of 2 |
-| FLT | 5 | 3 | 2 | 0 | reviewed 2026-11-30 | 8 | 0 | 2 of 3 |
+| FLT | 5 | 3 | 2 | 0 | reviewed 2026-11-30 | 8 | 0 | 3 of 3 |
 | QRY | 1 | 1 | 0 | 0 | — | — | — | — |
 | UPD | 5 | 3 | 2 | 0 | — | — | — | — |
 | ENT | 4 | 3 | 0 | 1 | — | — | — | — |
@@ -79,6 +79,35 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | CLS-09 | M | 2 | 0 | done |
 | CLS-10 | P | 0 | 0 | — |
 | CLS-11 | P | 1 | 0 | done |
+
+### MGP
+
+| Feature | Tier | Scenarios | With a test | Manual check |
+|---|---|---:|---:|---|
+| MGP-01 | M | 3 | 0 | — |
+| MGP-02 | M | 4 | 0 | — |
+| MGP-03 | M | 5 | 0 | done |
+| MGP-04 | M | 3 | 0 | — |
+| MGP-05 | M | 5 | 0 | — |
+| MGP-06 | P | 0 | 0 | — |
+| MGP-07 | M | 0 | 0 | — |
+| MGP-08 | P | 2 | 0 | done |
+| MGP-09 | P | 1 | 0 | done |
+| MGP-10 | P | 0 | 0 | — |
+| MGP-11 | P | 3 | 0 | — |
+
+### MTH
+
+| Feature | Tier | Scenarios | With a test | Manual check |
+|---|---|---:|---:|---|
+| MTH-01 | M | 2 | 0 | — |
+| MTH-02 | M | 0 | 0 | — |
+| MTH-03 | M | 0 | 0 | — |
+| MTH-04 | P | 2 | 0 | done |
+| MTH-05 | P | 2 | 0 | — |
+| MTH-06 | P | 0 | 0 | done |
+| MTH-07 | P | 1 | 0 | done |
+| MTH-08 | M | 0 | 0 | — |
 
 ### SEL
 
@@ -166,6 +195,6 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | FLT-01 | M | 3 | 0 | done |
 | FLT-02 | M | 2 | 0 | done |
 | FLT-03 | M | 3 | 0 | — |
-| FLT-04 | P | 0 | 0 | to do |
+| FLT-04 | P | 0 | 0 | done |
 | FLT-05 | P | 0 | 0 | — |
 

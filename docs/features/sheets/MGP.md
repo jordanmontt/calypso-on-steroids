@@ -1,6 +1,6 @@
 # MGP: method-group pane
 
-Status: **draft**, to review. Code read on Pharo 15 (sources `b7a73b3`), 2026-11-30.
+Status: **reviewed** 2026-11-30 (manual checks done for MGP-03, 08, 09). Code read on Pharo 15 (sources `b7a73b3`), 2026-11-30.
 
 The third pane: what the user picks to narrow the methods of the selected classes. In "Methods" mode it lists method groups: the "instance side" group, the groups computed from the methods, and the protocols. In "Vars" mode it lists the variables. Its selection decides the methods shown (SEL-05).
 
@@ -89,7 +89,7 @@ A computed group is listed only when one of the selected classes' methods belong
 - `MGP-03.d` Given B selected, when I tick the checkbox of "instance side", then A's methods are shown and `Object`'s are not.
 - `MGP-03.e` Given A ticked, when I select another class, then the method pane shows only that class's methods.
 
-**Manual check.** That the checkboxes look right in their rows and react to a click (look and click).
+**Manual check.** That the checkboxes look right in their rows and react to a click (look and click). Checked 2026-11-30.
 
 **Notes.**
 - The checkboxes are Morphic morphs built by domain objects (pain point P-03): refactoring R-03 must turn them into descriptions, as for the other decorations.
@@ -169,7 +169,7 @@ A computed group is listed only when one of the selected classes' methods belong
 - `MGP-08.a` Given method `x` in protocol `accessing`, when it is dropped on protocol `printing`, then `x` is in `printing`.
 - `MGP-08.b` Given method `x` of class C, when it is dropped on the extension group of package Q, then `x` is an extension of Q.
 
-**Manual check.** The drag itself (T-09).
+**Manual check.** The drag itself (T-09). Checked 2026-11-30.
 
 **Notes.** What a drop on "instance side" does to the method's protocol is to be found by a test before we write its scenario.
 
@@ -184,7 +184,7 @@ A computed group is listed only when one of the selected classes' methods belong
 **Scenarios.**
 - `MGP-09.a` Given protocol `accessing` of class A with method `x`, when it is dropped on class C, then C has `x` in `accessing`, and A has neither.
 
-**Manual check.** The drag itself (T-09).
+**Manual check.** The drag itself (T-09). Checked 2026-11-30.
 
 ## MGP-10: "See class side" button (P)
 

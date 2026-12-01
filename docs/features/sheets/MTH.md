@@ -1,6 +1,6 @@
 # MTH: method pane
 
-Status: **draft**, to review. Code read on Pharo 15 (sources `b7a73b3`), 2026-11-30.
+Status: **reviewed** 2026-11-30 (manual checks done for MTH-04, 06, 07). Code read on Pharo 15 (sources `b7a73b3`), 2026-11-30.
 
 The fourth pane: the methods of the selected method groups or variables, or of the whole classes when none is selected (MGP). Selecting a method opens its editor (EDT) and highlights its groups (SEL-03).
 
