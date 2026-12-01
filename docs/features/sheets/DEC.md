@@ -43,6 +43,27 @@ The scenarios below use fixture classes built by the tests (`factory newClass` a
 
 **Notes.** Decoration is spread over groups, queries and visibility levels, not only decorators: R-03 must cover all of them ("per family", plan).
 
+## DEC-02: Test result icons (P)
+
+**Behaviour.** Test classes, test methods, tested methods, packages and class groups with tests show a circle in their row: gray when not run, green, yellow or red after a run. Clicking it runs the tests of that row and updates the circle.
+
+**How to trigger.** Select a package with tests; click the circle.
+
+**Code.** `ClyCommandBasedTableDecorator` (priority 1000, registered for every browser context) adds one button per command of the `#tableIcons` interaction that can run on the item: `ClyCommand>>decorateTableCell:using:`. The SUnit plugin declares `ClyRunTestsFromClassesCommand`, `ClyRunTestsFromMethodsCommand`, `ClyRunCoveringTestMethodsCommand`, `ClyRunTestsFromPackagesCommand`, `ClyRunTestsFromClassGroupCommand` (`ClyMethod class>>calypsoSystemPluginsSUnitBrowserCommandsIn:` and the same for classes, packages and class groups); the icon comes from the last test result (`ClyRunTestsFromMethodsCommand>>iconName`).
+
+**Edge cases.** A method that is not a test but is covered by tests (`ClyRunCoveringTestMethodsCommand`); class scripts get a run icon the same way (`ClyRunClassScriptCommand`).
+
+**Existing tests.** `ClyCommandRegistryTest>>testActivationsAreSortedByPriority` (the order of table icons), none on the icons in a pane.
+
+**Scenarios.**
+- `DEC-02.a` Given a test class never run, then its test methods show the gray icon.
+- `DEC-02.b` Given then, when I click the icon of a passing test, then it turns green.
+- `DEC-02.c` Given a parameterised test class, when I click its icon, then every case of its matrix runs. Today it does not (bug B-08): an expected failure on Morphic.
+
+**Manual check.** That the circle reacts to a click (look and click). Checked 2026-11-30. Covered by the command parity check for which rows have it (C3).
+
+**Notes.** These are commands, so the command placement parity check (C3) compares where they appear; the scenarios here pin the result icon. Running a parameterised test class does not run its whole matrix (bug B-08, found by you on 2026-11-30); the Spec browser must run it.
+
 ## DEC-03: Package and project rows (M)
 
 **Behaviour.** Packages show the package icon, packages without classes the empty package icon. In Projects mode, projects show the coloured package icon, and their children shift with them when a project is collapsed (full indentation).
@@ -79,6 +100,47 @@ The scenarios below use fixture classes built by the tests (`factory newClass` a
 **Manual check.** None.
 
 **Notes.** The code gives each class name a tooltip with the first three lines of its comment (or "There is no comment!"), but it never shows: you hovered a class for a long time on 2026-11-27 and got nothing (bug B-07). Whether the Spec browser shows such a tooltip is a separate decision.
+
+## DEC-05: Abstract classes and methods (P)
+
+**Behaviour.** Abstract classes and abstract methods (sending `subclassResponsibility`) are in italic, in a lighter colour; abstract methods also show the abstract icon.
+
+**Code.** `ClyAbstractClassTableDecorator` and `ClyAbstractMethodTableDecorator` (priority 700), active only with `ClyInheritanceAnalysisBrowserPlugin`, for items marked `ClyAbstractItemTag`.
+
+**Existing tests.** The tag is computed by queries tested in `Calypso-SystemPlugins-InheritanceAnalysis-Queries-Tests`; none on the style.
+
+**Scenarios.**
+- `DEC-05.a` Given an abstract method, then it is in italic and shows the abstract icon; its class is in italic.
+
+**Manual check.** None.
+
+## DEC-06: Uncommented classes, comment rows (P)
+
+**Behaviour.** A class without comment shows an extra warning icon with the tooltip "There is no comment!". Class comments listed in a table show the comment icon.
+
+**Code.** `ClyUncommentedItemTableDecorator` (`addExtraIcon: #uncommentedClass`, for items marked `ClyNoCommentTag`, so it adds to the class icon instead of replacing it). `ClyClassCommentTableDecorator` (`#comments`, for `ClyClassComment` items).
+
+**Existing tests.** None.
+
+**Scenarios.**
+- `DEC-06.a` Given a class without comment, then its row shows the uncommented icon next to its class icon.
+
+**Manual check.** None.
+
+**Notes.** Comment rows appear in the query browser, which may be retired (D-08).
+
+## DEC-07: Override arrows (P)
+
+**Behaviour.** A method overriding a superclass method shows an up arrow, one overridden in subclasses a down arrow, both when both hold. Each arrow is a button opening the overridden or overriding methods.
+
+**Code.** `ClyOverriddenMethodTableDecorator class>>decorateMainTableCell:inContext:` (priority 800), with `ClyShowOverriddenMethodsCommand` and `ClyShowOverridingMethodsCommand`, for items marked `ClyOverridingMethodTag` or `ClyOverriddenMethodTag`.
+
+**Existing tests.** None on the arrows.
+
+**Scenarios.**
+- `DEC-07.a` Given a method overridden in a subclass, then it shows the down arrow; the subclass's method shows the up arrow.
+
+**Manual check.** That clicking an arrow opens the other methods. Checked 2026-11-30.
 
 ## DEC-10: Bold on the class side (M)
 
