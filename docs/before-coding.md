@@ -41,7 +41,7 @@ Committed to `main` on 2026-11-19 (`1072310`); manual checks K-1..K-8 done by yo
 
 ### A2. Decisions — done
 
-All decisions D-01..D-09 are taken (2026-11-19 and 2026-11-23); see the [plan](plan.md#decisions). D-02 is applied after spike S-1.
+All decisions D-01..D-09 are taken (2026-11-19 and 2026-11-23); see the [plan](plan.md#decisions). D-10 (2026-12-02) removes Phase 2 and supersedes D-02.
 
 ### A3. Working process — done
 
@@ -84,7 +84,7 @@ Committed to `main` on 2026-11-23 (`fafa99c`..`7518748`): `CosCommandCatalogue`,
 ### C1. Feature sheets, area by area (PRs 0.6a–h)
 
 - **Why.** The inventory says *what* exists in one line per feature. Before coding we need, for every feature, the exact behaviour, the code behind it and the agreed scenarios. Reviewing these sheets is how you understand the code and approve the behaviour we keep; it is also the agent's full specification (decided 2026-11-19).
-- **What.** One [feature sheet](features/sheets/README.md) per area, following the template: behaviour, how to trigger, code entry points (checked in the image), edge cases, existing tests, scenarios with IDs (`SEL-01.a`), manual check, notes. All tiers are described; scenarios are required for M-tier features first. One text-only PR per one or two areas, in order of need: TAB+EDT (first deliverable, Phase 2), SEL+HIS (refactorings), PKG+CLS, MGP+MTH, CMD, DEC+FLT, BRW+QRY+UPD, ENT+SET, plus the bugs B-01..B-05 (expected behaviour) in the sheet of their area.
+- **What.** One [feature sheet](features/sheets/README.md) per area, following the template: behaviour, how to trigger, code entry points (checked in the image), edge cases, existing tests, scenarios with IDs (`SEL-01.a`), manual check, notes. All tiers are described; scenarios are required for M-tier features first. One text-only PR per one or two areas, in order of need: TAB+EDT (the tools, Phase 4), SEL+HIS (refactorings), PKG+CLS, MGP+MTH, CMD, DEC+FLT, BRW+QRY+UPD, ENT+SET, plus the bugs B-01..B-05 (expected behaviour) in the sheet of their area.
 - **Produces.** `docs/features/sheets/<AREA>.md`, reviewed. With the first sheet, the generator of the [progress board](progress.md) (dev-only, in `CalypsoOnSteroids-Inventory`), with a test that fails when the committed board is stale.
 - **Done when.** Every area has a reviewed sheet, and every M-tier feature has at least one scenario you approved.
 - **Effort.** 8–10 days.
@@ -117,19 +117,19 @@ Throw-away code on branches that are never merged. Each ends with a note in `doc
 
 | Spike | Question | Feeds |
 |---|---|---|
-| S-1 | Embed one Spec tree in place of a `ClyQueryViewMorph` in the Morphic browser: selection events, focus, keymaps, theme, resizing, deferred updates. Measure: how much glue imitating `ClyQueryViewMorph` is needed? | D-02, R-02 |
+| S-1 | One Spec tree of a Calypso query result, in a Spec window: selection events, focus, keymaps, theme, resizing, deferred updates. Not embedded in the Morphic browser (D-10). | R-02, G-01, G-03, G-04, G-24 |
 | S-2 | Render the method-group pane in Spec (protocols, virtual groups with icons, inherited rows with checkboxes, bold class side, highlighting) with `SpTreeTablePresenter` and with `SpTreeListViewPresenter`; measure speed on `Object` with all superclasses visible (≈ 600 methods, 50 groups) | R-03, G-05..G-08 |
 | S-3 | Context menu and shortcuts of a Spec pane from `ClyCommandRegistry`: sub-menus, inlined groups, shortcut labels, chords, shared keys resolved by context | G-11, G-12 |
-| S-4 | A Spec method editor (`SpCodePresenter`) inside a Morphic tab through a bridge tool: accept/cancel, dirty state, conflict, navigation hook (browse/senders/implementors), text segments, live syntax errors | Phase 2, G-16..G-19 |
+| S-4 | A Spec method editor (`SpCodePresenter`) in a Spec notebook (D-10): accept/cancel, dirty state, conflict, navigation hook (browse/senders/implementors), text segments, live syntax errors | 4.5, G-16..G-19 |
 
 - **Effort.** 1.5–2 days each, ≈ 7 days.
-- **You.** Read the notes; decide D-02 after S-1.
+- **You.** Read the notes.
 
 ### D2. Design notes
 
 - **Why.** The code must be maintainable; that is decided by the design, before code. And the Calypso refactorings touch the main Pharo repository, so they need agreement before any PR.
 - **What.** Short notes (2–4 pages each), reviewed by you:
-  - `docs/design/architecture.md`: the Spec side: application object, presenter tree, how presenters talk to the model (announcements, no polling), the tool contract, the bridge package and its end of life, package dependencies (no cycles), naming.
+  - `docs/design/architecture.md`: the Spec side: application object, presenter tree, how presenters talk to the model (announcements, no polling), the tool contract, hosting the Morphic tools of other projects (`SpMorphPresenter`) and its end of life, package dependencies (no cycles), naming.
   - `docs/design/browser-protocol.md`: the ~45 messages commands and contexts send to browsers and tools (measured), each with its senders and its meaning; which of them the Spec browser implements, which are replaced.
   - `docs/design/R-01.md` … `R-05.md`: one per Calypso refactoring: the problem, the proposed objects and API, the steps as small Pharo PRs, the tests that protect it, the risk.
   - `docs/design/query-browser.md` (for D-08): what still uses `ClyQueryBrowserMorph`, and the plan to route it to `StMethodBrowser`.
@@ -169,17 +169,17 @@ Throw-away code on branches that are never merged. Each ends with a note in `doc
 
 ## Ready-to-code gate
 
-Coding of Phase 2 (Spec tools inside the Morphic browser) starts when all of these hold:
+Coding of the Spec browser (Phase 4) starts when all of these hold:
 
 - [x] Docs merged (A1), decisions taken (A2), process agreed (A3).
 - [ ] The image is reproducible from the recipe; CI runs (B1, B2).
 - [ ] Testing plan agreed (T-01..T-09); driver spike done and manual-check list known (B3).
 - [x] The catalogue is regenerated by code and guarded by a test (B4).
 - [ ] Feature sheets reviewed for every area, M-tier scenarios agreed (C1); progress board generated (C1); SEL/HIS/TAB scenarios green on Morphic (C2); command registry compared with the Morphic browser (C3).
-- [ ] Spikes S-1..S-4 done, D-02 decided (D1); architecture, browser protocol, R-02, R-03 notes approved (D2).
+- [ ] Spikes S-1..S-4 done (D1); architecture, browser protocol, R-02, R-03 notes approved (D2).
 - [ ] Bug PRs open (E1); Spec issues open (E2).
 
-Phase 2 needs less than this (only S-4, the tool contract and the editor scenarios), so if you prefer an earlier first deliverable, Phase 2 PR 2.1–2.2 (bridge + diff tool) can start right after B1, B2, S-4 and the architecture note, while the rest of the preparation continues.
+The tools 4.5a–4.5h need less than this (S-4, the architecture note with the tool contract, and the editor scenarios), so they can start before the rest of the gate.
 
 ## Effort summary
 

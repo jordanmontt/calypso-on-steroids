@@ -7,7 +7,7 @@ The code browser is the most used tool of Pharo, and it will be maintained by pe
 1. **Presenters render and forward, nothing more.** A presenter shows model objects and turns user gestures into messages to a model (navigation model, command, tool model). Navigation rules (what happens when a class is selected) live in model objects with unit tests, never in presenters.
 2. **Commands are not touched for UI reasons.** The Spec UI uses `ClyCommandRegistry` and the `ClyToolContext` contract as they are. If a command needs a change, it is a Calypso PR.
 3. **The model is not changed** except through an agreed refactoring (`pain-points.md`, R-0x) merged in Pharo first.
-4. **No Morphic in Spec code.** Spec presenters do not reference morphs. Bridging code (Spec inside Morphic, Morphic inside Spec) lives only in the bridge package and is deleted at the end.
+4. **No Morphic in Spec code.** Spec presenters do not reference morphs. Bridging code (Morphic tools of other projects inside Spec) lives only in the bridge package and is deleted at the end. Spec is never embedded in the Morphic browser (D-10).
 5. **No Spec patches here.** Missing Spec features go upstream (`spec-gaps.md`). A temporary workaround is allowed only if it is local, documented in `docs/workarounds.md` with the upstream link, and removed when the upstream PR is merged.
 6. **One way to do each thing.** For instance there is one decoration description, one tool contract, one command renderer. No parallel mechanisms "for now".
 
