@@ -182,6 +182,7 @@ Closing the window with a dirty editor: Spec modal "Please confirm — Changes h
 | B-09 | Invert hierarchy works once; choosing it again does not bring the first order back (found by you, 2026-11-30) | Select a class with a superclass, expand "instance side", right-click it, Extras ▸ Invert hierarchy, twice | Not found. `ClySubclassHierarchy class>>invertMethodVisibilityHierarchy` flips a flag kept in a class variable (`ClyClassHierarchy>>inverted`); with the traits plugin, `ClyTraitUserHierarchy class>>hierarchyForMethodVisibility` builds the order from it |
 | B-10 | ⌘T on a method that is not a test but is covered by tests opens the Debug Points menu instead of running those tests (found by you, 2026-11-30) | Select a method with a gray circle that is not a test (`IceGitHubOpenOnGithubAction>>organisation:`), press ⌘T | Four commands of `ClyMethod` are bound to ⌘T (catalogue): `ClyRunTestsFromMethodsCommand`, `ClyRunCoveringTestMethodsCommand` and two `ClyOpenMenuGroupCommand`; on a test method the run-tests command wins, on a covered method the menu does |
 | B-11 | ⌘H,⌘J (Jump to test method) cannot be typed: ⌘H opens the hierarchical implementors at once, although the menu shows ⌘H,⌘J (found by you, 2026-12-01) | Select a method, press ⌘H then ⌘J | Both are shortcuts of `ClyMethod`: `ClyShowMethodInheritanceCommand` on ⌘H (`calypsoSystemPluginsInheritanceAnalysisBrowserCommandsIn:`) and `ClyJumpToTestMethodCommand` on ⌘H,⌘J (`calypsoSystemPluginsSUnitBrowserCommandsIn:`). The first declaration method sorts first, and `ClyKMDispatcher>>dispatch:` runs the first shortcut that matches, so ⌘H runs before the chord can wait for ⌘J |
+| B-12 | Browsing code from Iceberg (Browse on a repository) breaks the class pane: a drawing error, "Instance of RGComment did not understand #ifEmpty:ifNotEmpty:" (found by you, 2026-12-02) | In Iceberg, Browse on a repository, then select a package | `ClyClassTableDecorator class>>decorateTableCell:of:` builds each class's hover text from its comment; for a Ring class it takes `comment content` and expects a string, but gets an `RGComment` (BRW-10) |
 
 These are bugs of today's Calypso. Fixing them is not this project's goal, but each one is an **acceptance scenario the Spec version must pass** (and a candidate small PR to Pharo, see the plan's Phase 0).
 
@@ -191,7 +192,7 @@ These could not be exercised with synthetic events. You checked them by hand on 
 
 | # | Check | Feature | Result |
 |---|---|---|---|
-| K-1 | In a pane, Right / Left arrow moves the focus to the next / previous pane | BRW-11 | Works |
+| K-1 | In a pane, Right / Left arrow moves the focus to the next / previous pane | BRW-11 | Does not work (checked again 2026-12-02): the arrows only expand and collapse trees. BRW-11 dropped |
 | K-2 | Typing letters in a pane selects the first matching item (type-ahead) | FLT-02 | Works **only in the method-group and method panes** |
 | K-3 | Enter in a filter field moves to the list; Escape clears the filter | FLT-04 | Works |
 | K-4 | ⌘T on a method runs its tests, on a class opens the refactoring menu, … (shared shortcuts) | CMD-02 | Works; a hidden feature even for long-time users |

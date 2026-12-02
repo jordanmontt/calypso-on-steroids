@@ -44,7 +44,7 @@ In Pharo 15, **Senders / Implementors / References open `StMethodBrowser`** (New
 | BRW-08 | Browser plugins | Auto-activated `ClyBrowserPlugin` subclasses decorate tools (critics panel) and enable families of decorators. | `ClyBrowserPlugin` and subclasses | code | P |
 | BRW-09 | Scoped View | **Scopes the browser immediately to the selected packages** (no dialog); only they stay in the package list. "Set up scope" / "Create scope from selected package(s)" / "Scopes ▸" in menus manage named scopes. | `ClySwitchToScopedViewCommand`, `ClySwitchToScopedModeCommand`, `setUpScopedModeWith:` | click | P |
 | BRW-10 | Browse another environment (Ring) | Iceberg "Browse repository / commit / package" opens Calypso on a Ring model. | `ClyRing2Environment` | code | M |
-| BRW-11 | Keyboard focus between panes | Right / Left arrows move to the next / previous pane. | `ClySwitchFocusTo*BrowserPaneCommand` | hand | M |
+| BRW-11 | Keyboard focus between panes | Declared on Right / Left arrows, but the tables take both keys to expand and collapse trees, so it never runs. | `ClySwitchFocusTo*BrowserPaneCommand` | hand | Dropped |
 | BRW-12 | Toolbar depends on the selection | No class selected: only package modes and meta-level. Class selected: + Flat/Hier., Methods/Vars, Class refs. Method selected: + Implementors, Senders. Rendered as radio-like labels and link-style buttons with icons. | `ClyToolbarMorph` | click | M |
 
 ## 2. Package pane (PKG)
@@ -191,6 +191,7 @@ The 397 entries are in [command-catalogue.md](command-catalogue.md). Command *be
 | SEL-07 | Ensure a selection after updates | Only panes that forbid deselection select an item by themselves, and every pane of the full browser allows it; only the retired query browser (D-08) used it. | Deny deselection on a pane and call `ensureSelectedItemIfNeeded` when it gets items (`ClyQueryViewMorph`). |
 | HIS-05 | Pluggable history class | `ClyNavigationHistory` has no subclass, so the setting offers a single choice. | A class-side setting naming the history class (`ClyBrowserMorph class>>settingsNavigationHistoryOn:`). |
 | SET-02 | Navigation history class (setting) | The setting of HIS-05: one class to choose from. | Comes back with HIS-05. |
+| BRW-11 | Keyboard focus between panes | Never reached in Pharo 15: the pane tables take Right and Left to expand and collapse trees, so the declared shortcuts do not run. | A key not taken by the tables, bound to the next and previous pane; `ClyBrowserMorph>>switchFocusToNextPane` shows the order (panes, then the selected tab). |
 
 ## 11. Table decorations (DEC)
 
@@ -276,10 +277,11 @@ Details and reproduction in the [walkthrough](walkthrough.md#bugs-found-during-t
 | B-09 | Invert hierarchy cannot be undone by inverting again (MGP-11.c) |
 | B-10 | ⌘T on a covered method that is not a test opens the Debug Points menu instead of running its tests (MTH-04.b) |
 | B-11 | ⌘H,⌘J (Jump to test method) cannot be typed: ⌘H opens the hierarchical implementors at once (CMD-02.b). The Spec browser gives the two commands keys that do not collide |
+| B-12 | Browsing code from Iceberg breaks the class pane (`RGComment` does not understand `#ifEmpty:ifNotEmpty:` in the hover text of the classes, BRW-10.a) |
 
 ## Dropped features
 
-Decided with you on 2026-11-23, 2026-11-24 and 2026-12-01 (D-06). A dropped feature can come back later: its ID is kept, and this table says what it would take.
+Decided with you on 2026-11-23, 2026-11-24, 2026-12-01 and 2026-12-02 (D-06). A dropped feature can come back later: its ID is kept, and this table says what it would take.
 
 | ID | Feature | Why dropped | To add it back |
 |---|---|---|---|

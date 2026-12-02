@@ -15,7 +15,7 @@ Steps of [before-coding.md](before-coding.md). Updated in the commit that starts
 | B2 CI on the latest Pharo 15 | done 2026-11-23, green on every push since | `5a5c6de` |
 | B3 Driver spike S-5 | done 2026-11-23 | `512c364`, `3d53a63`, `be96c4c`, `c04f24b` |
 | B4 Command catalogue generator and check | done 2026-11-23; the board generator moved to C1, the screenshot harness dropped | `fafa99c`, `a9c0091`, `01001c3`, `7518748` |
-| C1 Feature sheets per area, and the board generator with the first sheet | **in progress**: TAB, EDT, SEL, HIS, PKG, CLS, DEC, FLT, MGP, MTH, CMD, QRY, UPD, ENT and SET reviewed, board generated; BRW next | `0231fd0`, `a8fb5a0`, `6f6f369`, `269c045`, `9e68fd7` |
+| C1 Feature sheets per area, and the board generator with the first sheet | **done** 2026-12-02: all 16 sheets reviewed, board generated | `0231fd0`, `a8fb5a0`, `6f6f369`, `269c045`, `9e68fd7` |
 | C2 Morphic driver and first scenarios | **in progress**: the driver, and the SEL, HIS and TAB scenarios green (PR 0.7 merged); the DEC and FLT scenarios next | `cb8c64f` … `ae02d54` |
 | C3 Command placement parity | not started (needs B4) | — |
 | D1 Spikes S-1..S-4 | not started | — |
@@ -31,9 +31,9 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 
 | Area | Features | M | P | X | Sheet | Scenarios | With a test | Manual checks done |
 |---|---:|---:|---:|---:|---|---:|---:|---:|
-| BRW | 11 | 9 | 2 | 0 | — | — | — | — |
+| BRW | 10 | 8 | 2 | 0 | reviewed 2026-12-02 | 17 | 0 | 4 of 4 |
 | PKG | 11 | 7 | 4 | 0 | reviewed 2026-11-25 | 10 | 0 | 3 of 3 |
-| CLS | 11 | 8 | 3 | 0 | reviewed 2026-11-25 | 10 | 0 | 2 of 3 |
+| CLS | 11 | 8 | 3 | 0 | reviewed 2026-11-25 | 10 | 0 | 3 of 3 |
 | MGP | 11 | 6 | 5 | 0 | reviewed 2026-11-30 | 26 | 0 | 3 of 3 |
 | MTH | 8 | 4 | 4 | 0 | reviewed 2026-11-30 | 7 | 0 | 3 of 3 |
 | SEL | 6 | 5 | 1 | 0 | reviewed 2026-11-24 | 14 | 14 | 3 of 3 |
@@ -46,7 +46,22 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | QRY | 1 | 1 | 0 | 0 | reviewed 2026-12-01 | 3 | 0 | 0 of 1 |
 | UPD | 5 | 3 | 2 | 0 | reviewed 2026-12-01 | 7 | 0 | — |
 | ENT | 3 | 3 | 0 | 0 | reviewed 2026-12-01 | 8 | 0 | 1 of 1 |
-| SET | 4 | 0 | 4 | 0 | reviewed 2026-12-01 | 5 | 0 | 0 of 1 |
+| SET | 4 | 0 | 4 | 0 | reviewed 2026-12-01 | 5 | 0 | 1 of 1 |
+
+### BRW
+
+| Feature | Tier | Scenarios | With a test | Manual check |
+|---|---|---:|---:|---|
+| BRW-01 | M | 1 | 0 | — |
+| BRW-02 | M | 2 | 0 | — |
+| BRW-03 | M | 3 | 0 | — |
+| BRW-04 | M | 3 | 0 | done |
+| BRW-05 | M | 2 | 0 | — |
+| BRW-07 | M | 0 | 0 | done |
+| BRW-08 | P | 0 | 0 | — |
+| BRW-09 | P | 2 | 0 | — |
+| BRW-10 | M | 1 | 0 | done |
+| BRW-12 | M | 3 | 0 | done |
 
 ### PKG
 
@@ -73,7 +88,7 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | CLS-03 | P | 2 | 0 | — |
 | CLS-04 | M | 0 | 0 | — |
 | CLS-05 | M | 1 | 0 | — |
-| CLS-06 | M | 0 | 0 | to do |
+| CLS-06 | M | 0 | 0 | done |
 | CLS-07 | M | 1 | 0 | — |
 | CLS-08 | M | 0 | 0 | — |
 | CLS-09 | M | 2 | 0 | done |
@@ -243,6 +258,6 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 |---|---|---:|---:|---|
 | SET-01 | P | 2 | 0 | — |
 | SET-03 | P | 1 | 0 | — |
-| SET-04 | P | 0 | 0 | to do |
+| SET-04 | P | 0 | 0 | done |
 | SET-05 | P | 2 | 0 | — |
 
