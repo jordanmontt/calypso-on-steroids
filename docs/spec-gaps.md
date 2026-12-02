@@ -47,10 +47,10 @@ Each spike is time-boxed (one or two days), lives on a throw-away branch, and en
 
 | Spike | Question | Gaps |
 |---|---|---|
-| S-1 | Embed a Spec tree in `ClyFullBrowserMorph` in place of one `ClyQueryViewMorph`: focus, keymaps, theme, resize, selection events, deferred updates | G-01, G-03, G-04, G-24 |
+| S-1 | A Spec tree of a Calypso query result, in a Spec window (not embedded in Morphic, D-10): focus, keymaps, theme, resize, selection events, deferred updates | G-01, G-03, G-04, G-24 |
 | S-2 | Render the method-group pane (protocols, virtual groups with icons, inherited groups with a checkbox, bold class side) with `SpTreeTablePresenter` and with `SpTreeListViewPresenter` | G-06, G-07, G-08 |
 | S-3 | Context menu and shortcuts of a pane from `ClyCommandRegistry` on a Spec tree, including shared keys and chords | G-11, G-12 |
-| S-4 | `SpCodePresenter` as the method editor inside a Morphic tab: accept/cancel, dirty state, interaction model, navigation hook, text segments | G-16, G-18, G-19 |
+| S-4 | `SpCodePresenter` as the method editor in a Spec notebook (D-10): accept/cancel, dirty state, interaction model, navigation hook, text segments | G-16, G-18, G-19 |
 | S-5 | The test drivers drive a Spec tree and the Morphic panes (select path, open context menu, run a shortcut); what remains manual | G-25 |
 
 ## Upstream candidates (expected PRs to Spec)

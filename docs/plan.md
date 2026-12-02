@@ -30,13 +30,11 @@ Related documents:
 
 ## Strategy
 
-Two tracks that converge, so something usable arrives early and the final browser is clean.
+One track: a new Spec browser, grown PR by PR. Spec is not embedded in the Morphic browser (decision D-10).
 
-**Track A: embed Spec in the Morphic browser, tool by tool.** The tabs of Calypso are declared with `<calypsoCommands>` (`aCommandMap tabs add:`), and any package can `remove:` a tab and `add:` another one. So this repository can replace a Morphic tab by a Spec one **without modifying Calypso**: a small bridge tool morph hosts a Spec presenter in the existing notebook, behind an experimental setting. Editors are what users touch most, so this gives real value soon.
+**Grow a new Spec browser.** A Spec shell (window, panes, toolbar, notebook, status bars) with its own Spec tools (editors, diff, comment), using the same model and command registry, and hosting the remaining Morphic tools (from other projects) through `SpMorphPresenter`. It starts as a minimal read-only browser and gains features PR by PR, each with its acceptance scenarios, until parity.
 
-**Track B: grow a new Spec browser.** A Spec shell (window, panes, toolbar, notebook, status bars) that reuses the Spec tools of Track A, uses the same model and command registry, and hosts the remaining Morphic tools (from other projects) through `SpMorphPresenter`. It starts as a minimal read-only browser and gains features PR by PR, each with its acceptance scenarios, until parity.
-
-Why the panes are not embedded one by one into the Morphic browser: the Morphic browser talks to its panes through `ClyQueryViewMorph`'s protocol (selection objects, data sources, state snapshots); a Spec pane would have to imitate it, which is throw-away glue. Spike S-1 measures that cost; if it is small, the method pane is also embedded (Track A), otherwise panes are only built in Track B. The rule is the cheapest path with the least throw-away code: embedding is a means to ship early, not a goal. *(decision D-02, decided)*
+**No Spec inside the Morphic browser** (decision D-10, 2026-12-02). The first plan had a second track: replace Morphic tabs by Spec tools inside today's browser, through a bridge tool morph behind an experimental setting, to give usable pieces early, and maybe embed panes the same way (D-02). It is removed: after talking with the Pharo maintainers, we spend no effort on code that is thrown away with the Morphic Calypso, and the bridge, its setting and its tests would be. The Spec tools it would have hosted are built directly in the Spec browser (Phase 4).
 
 **Upstream first.** Calypso changes go to `pharo-project/pharo`, Spec changes to `pharo-spec/Spec`. Each upstream change is analysed in a short design note, merged, and only then used here. This repository never contains a modified copy of their code.
 
@@ -58,7 +56,7 @@ Why the panes are not embedded one by one into the Morphic browser: the Morphic 
                                                             Calypso-Spec-Panes     query view presenter (tree), filter
                                                             Calypso-Spec-Tools     editors, diff, comment, setUp
                                                             Calypso-Spec-FullBrowser / -QueryBrowser   shells
-                                                            Calypso-Spec-Bridge    Spec-in-Morphic and Morphic-in-Spec
+                                                            Calypso-Spec-Bridge    Morphic-in-Spec (tools of other projects)
                                                                                    (deleted at the end)
 ```
 
@@ -79,28 +77,14 @@ Detailed step by step in **[before-coding.md](before-coding.md)** (why, what, ou
 | A — Agree | A1 review and commit the docs (PR 0.1) and run 8 manual keyboard/drag checks; A2 decisions; A3 working process | Agreed docs, decisions, working process, `upstream.md` (done) |
 | B — Infrastructure | B1 baseline + rebuild recipe (PR 0.2); B2 CI; B3 driver spike S-5 (PR 0.3); B4 inventory tooling and progress board (PR 0.4) | Reproducible image, CI, drivers proven, catalogue checked weekly |
 | C — Specify | C1 feature sheets per area, with scenarios (PRs 0.6a–h); C2 Morphic driver + first scenarios (PR 0.7, closed with SEL/HIS/TAB); C3 command placement: the registry compared once with the Morphic browser | Reviewed scenarios, a frozen safety net on today's browser |
-| D — Unknowns | D1 spikes S-1..S-4; D2 design notes: architecture, browser protocol, R-01..R-05, query browser | Spike notes, approved designs, D-02 and D-08 decided |
+| D — Unknowns | D1 spikes S-1..S-4; D2 design notes: architecture, browser protocol, R-01..R-05, query browser | Spike notes, approved designs, D-08 decided |
 | E — Upstream first | E1 Pharo PRs for the bugs in shared code (B-04, B-05, B-08..B-11) and the Scopes tool (B-02); E2 Spec issues for the confirmed gaps (fixed iteratively, when a step needs them) | Bug PRs and Spec issues open |
 
-Estimated 6–7 weeks for one developer, less in parallel. Phase 2 PRs 2.1–2.2 may start earlier (after B1, B2, S-4 and the architecture note) if you want the first deliverable sooner.
+Estimated 6–7 weeks for one developer, less in parallel.
 
-### Phase 2 — Track A: Spec tools inside the Morphic browser (first usable deliverables)
+### Phase 2 — removed (D-10)
 
-The setting "Calypso > Use Spec tools (experimental)" swaps the Morphic tabs for Spec ones through a `<calypsoCommands>` declaration of this repository (`tabs remove: … ; add: …`), and resets the registry cache when toggled. Turning it off restores today's browser exactly.
-
-| PR | Content | Feature IDs | Size | Usable |
-|---|---|---|---|---|
-| 2.1 | Bridge: `ClySpToolHostMorph` (a `ClyBrowserToolMorph` hosting a presenter) + Spec tool base with the lifecycle (`shouldBeActivatedInContext:`, `isSimilarTo:`, dirty state, `belongsToCurrentBrowserContext`, attach/detach) + the setting | TAB-01..06 (contract) | M | — |
-| 2.2 | Method diff tool in Spec (`SpDiffPresenter`) | TAB-08 | S | **yes, first deliverable** |
-| 2.3 | Class definition editor in Spec: show, accept (fluid and old style), accept a method source, dirty state, expand definition | EDT-04, EDT-15, TAB-04 | M | yes |
-| 2.4 | Class creation and method creation editors | EDT-02, EDT-05 | M | yes |
-| 2.5 | Protocol/extension editor status bar (with its checkbox) and editor switches (line numbers, wrap, format-as-read, cursor position) | EDT-03, EDT-08, TAB-12 | M | yes |
-| 2.6 | Method editor: show, accept, cancel, dirty, edit conflicts, highlight on open, do-it bindings | EDT-01, EDT-13, EDT-14, EDT-16 | L → 2 PRs | yes |
-| 2.7 | Method editor: code navigation and source-code context menu/shortcuts (needs S-3 result) | EDT-09, CMD-01/02 in editors | M | yes |
-| 2.8 | Test `setUp` editor | EDT-07 | S | yes |
-| 2.9 | Left bar and debug point icons, critics panel (after the Spec PRs for G-17/G-18) | EDT-10..12 | L → 3 PRs | yes |
-
-In parallel, the Spec upstream PRs found in Phase 1 (notebook header actions and reordering first).
+Spec tools inside the Morphic browser, through a bridge, as first deliverables. Removed on 2026-12-02 (D-10): the bridge would be thrown away with the Morphic Calypso. Its tools are steps 4.5a–4.5h of Phase 4; its tool base is part of 4.5 and R-05.
 
 ### Phase 3 — Calypso refactorings (PRs to Pharo)
 
@@ -111,14 +95,14 @@ Each starts with a design note (`docs/design/R-0x.md`) agreed with you, then sma
 | R-02 | Selection rules (desired/symbolic, silent, highlight) out of `ClyQueryViewMorph` | 4.2 |
 | R-03 | Decorations as descriptions (per family: groups and visibility levels, methods, classes, packages/projects, plugins) | 4.3 |
 | R-04 | Presentation hints instead of widget-building in commands | 4.6 |
-| R-05 | Tool lifecycle contract independent of `ClyBrowserToolMorph` (generalises 2.1) | 4.7 |
+| R-05 | Tool lifecycle contract independent of `ClyBrowserToolMorph` (the tool contract of the Spec browser, 4.5) | 4.7 |
 | R-01 | Full-browser navigation rules out of `ClyFullBrowserMorph` into a navigation model | 4.4 |
 
-R-02 and R-03 can start as soon as Phase 1 ends; they run in parallel with Phase 2.
+R-02 and R-03 can start as soon as Phase 1 ends; they run in parallel with the first steps of Phase 4 that do not need them (4.1, the tools 4.5a–4.5h).
 
-### Phase 4 — Track B: the Spec browser
+### Phase 4 — The Spec browser
 
-Opened from its own menu entry "System Browser (Spec preview)" until parity.
+Opened from its own menu entry "System Browser (Spec preview)" until parity. The tools 4.5a–4.5h need none of the Calypso refactorings: they are written and tested as presenters while R-01..R-03 are reviewed in Pharo, and join the notebook once 4.4 and 4.5 exist.
 
 | PR | Content | Feature IDs | Size | Usable |
 |---|---|---|---|---|
@@ -126,7 +110,15 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity.
 | 4.2 | Query view presenter: tree of a Calypso query result, lazy children, multi-selection, selection rules (R-02), filter (after G-09) | SEL-*, FLT-* | L → 2–3 PRs | — |
 | 4.3 | Decoration rendering (R-03) incl. table icons and checkbox rows | DEC-*, CMD-04, MGP-03 | M | — |
 | 4.4 | Full browser shell: four panes wired to the navigation model (R-01); packages, classes (flat/hierarchy), protocols, methods; read-only | PKG-01/02, CLS-01/04/05/06, MGP-01/02, MTH-01, SEL-05 | L → 3 PRs | **yes, read-only browsing** |
-| 4.5 | Notebook of tools: Spec tools from Phase 2, Morphic tools hosted (`SpMorphPresenter`), tab selection rules | TAB-01..14 | M | yes, editing |
+| 4.5 | Notebook of tools and the tool contract (lifecycle: `shouldBeActivatedInContext:`, `isSimilarTo:`, dirty state, `belongsToCurrentBrowserContext`, attach/detach; R-05); Morphic tools of other projects hosted (`SpMorphPresenter`); tab selection rules | TAB-01..14 | M | yes, with 4.5a |
+| 4.5a | Method diff tool (`SpDiffPresenter`) | TAB-08 | S | yes |
+| 4.5b | Class definition editor: show, accept (fluid and old style), accept a method source, dirty state, expand definition | EDT-04, EDT-15, TAB-04 | M | yes |
+| 4.5c | Class creation and method creation editors | EDT-02, EDT-05 | M | yes |
+| 4.5d | Protocol/extension editor status bar (with its checkbox) and editor switches (line numbers, wrap, format-as-read, cursor position) | EDT-03, EDT-08, TAB-12 | M | yes |
+| 4.5e | Method editor: show, accept, cancel, dirty, edit conflicts, highlight on open, do-it bindings | EDT-01, EDT-13, EDT-14, EDT-16 | L → 2 PRs | **yes, editing** |
+| 4.5f | Method editor: code navigation and source-code context menu/shortcuts (needs S-3 result) | EDT-09, CMD-01/02 in editors | M | yes |
+| 4.5g | Test `setUp` editor | EDT-07 | S | yes |
+| 4.5h | Left bar and debug point icons, critics panel (after the Spec PRs for G-17/G-18) | EDT-10..12 | L → 3 PRs | yes |
 | 4.6 | Toolbar with mode switches (R-04): projects/scoped, hierarchy/traits, instance/class side, methods/vars | BRW-12, PKG-03, CLS-02/03, MGP-04/05 | M | yes |
 | 4.7 | Navigation history, spawn, across-window history, window title, close with dirty tools | HIS-*, BRW-03..05 | M | yes |
 | 4.8 | Drag and drop | CMD-06, PKG-07/08, MGP-08/09, MTH-07, CLS-10 | M | yes |
@@ -154,8 +146,8 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity.
 | Milestone | After | You get |
 |---|---|---|
 | M0 | 0.1 | This plan and the inventory to review |
-| M1 | 2.2 | First Spec piece inside your normal Calypso (diff tool), switchable |
-| M2 | 2.6 | Class and method editing in Spec inside your normal Calypso |
+| M1 | — | Removed with Phase 2 (D-10): the diff tool inside your normal Calypso |
+| M2 | — | Removed with Phase 2 (D-10): editing in Spec inside your normal Calypso |
 | M3 | 4.4 | A Spec browser you can navigate with |
 | M4 | 4.12 | Spec full browser usable for daily work |
 | M5 | Phase 5 | Parity, default browser |
@@ -165,7 +157,7 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity.
 | Id | Question | Proposal |
 |---|---|---|
 | D-01 | Package and class naming | **Decided (2026-11-23):** packages `Calypso-Spec-*`, class prefix `ClySp` |
-| D-02 | Panes: embed in the Morphic browser too, or only in the new shell | **Decided (2026-11-19):** the cheapest option with the least throw-away code. Embedding exists only to ship small Spec pieces early; if spike S-1 shows that embedding a pane needs glue code, panes are not embedded and go only into the new shell. The main goal is a good Calypso in Spec. |
+| D-02 | Panes: embed in the Morphic browser too, or only in the new shell | **Decided (2026-11-19):** the cheapest option with the least throw-away code. Embedding exists only to ship small Spec pieces early; if spike S-1 shows that embedding a pane needs glue code, panes are not embedded and go only into the new shell. The main goal is a good Calypso in Spec. **Superseded (2026-12-02) by D-10:** nothing is embedded. |
 | D-03 | Where acceptance tests live once in Pharo | **Decided (2026-11-19):** they are plain SUnit, so they move into Pharo with the code |
 | D-04 | Write the Morphic driver to pin behaviour before refactoring Calypso | **Decided (2026-11-19):** yes, limited to SEL, HIS, TAB and the areas R-0x touch. **Revised (2026-12-02),** after talking with the Pharo maintainers: the Morphic driver is thrown away with the Morphic Calypso, so it stays as it is (SEL, HIS, TAB, frozen) and the effort goes to the Spec driver. A change to Calypso's code gets tests on that code only, in Calypso's test packages (T-11). Always TDD. |
 | D-05 | Target Pharo version | **Decided (2026-11-19):** Pharo 15 |
@@ -173,6 +165,7 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity.
 | D-07 | MVP scope (M tier) | **Decided (2026-11-23):** as marked in the inventory, plus BRW-10, PKG-09, PKG-10, TAB-13 and ENT-04 moved to M. |
 | D-08 | `ClyQueryBrowserMorph`: port it, or retire it in favour of `StMethodBrowser` (already used for senders/implementors/references) | **Decided (2026-11-19):** retire it: route its remaining entry points to `StMethodBrowser`, port nothing |
 | D-09 | Acceptance test framework | **Decided (2026-11-19):** SUnit with a browser driver (see [testing-plan.md](testing-plan.md)) |
+| D-10 | Embed Spec in the Morphic browser (Track A, Phase 2) | **Decided (2026-12-02):** no. After talking with the Pharo maintainers, no effort goes into code thrown away with the Morphic Calypso; the bridge (`ClySpToolHostMorph`, the "Use Spec tools" setting, swapping Morphic tabs) would be. Phase 2 and milestones M1–M2 are removed; their Spec tools become steps 4.5a–4.5h; the first deliverable is M3. The brief's requirement "step by step, embedding Spec in Morphic" is withdrawn; spikes S-1 and S-4 no longer use a Morphic host. Kept: Morphic tools of other projects hosted in the Spec browser (`SpMorphPresenter`). |
 
 ## Risks
 
@@ -206,10 +199,9 @@ Two tools, decided on 2026-11-19, keep the work understandable and verifiable:
 | Requirement | Where |
 |---|---|
 | Inventory of all features, with hidden ones (navigation, selection, checkboxes in lists) | `features/README.md` (SEL, HIS, TAB-03/04, MGP-03, EDT-03), `command-catalogue.md` |
-| Acceptance tests for each feature (D-09); unit tests | `testing-plan.md`, PRs 0.3, 0.6, 0.7, every Phase 2/4 PR |
+| Acceptance tests for each feature (D-09); unit tests | `testing-plan.md`, PRs 0.3, 0.6, 0.7, every Phase 4 PR |
 | What Spec is missing, and improving Spec upstream | `spec-gaps.md`, Phase 1, upstream PRs |
-| Step by step, embedding Spec in Morphic | Track A (Phase 2), D-02 |
-| Small, reviewable PRs, early usable deliverable | PR tables and sizes, milestones M1–M4 |
+| Small, reviewable PRs, early usable deliverable | PR tables and sizes, milestones M3–M5 (M1–M2 removed, D-10) |
 | Maintainable code | `coding-guidelines.md`, target architecture |
 | Pain points | `pain-points.md` |
 | Model untouched, or refactored separately and merged in Pharo first | `pain-points.md` R-01..R-05, Phase 3, working agreement 4 |

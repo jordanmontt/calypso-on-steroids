@@ -81,8 +81,8 @@ These are PRs to **pharo-project/pharo** (Calypso lives there). Each one: no beh
 | Id | Refactoring | Needed by | Size |
 |---|---|---|---|
 | R-01 | Extract the full-browser navigation rules from `ClyFullBrowserMorph` into a UI-independent navigation model | Spec shell (Phase 3) | L, split in 3–4 PRs |
-| R-02 | Extract the selection rules (desired/symbolic, silent, highlight) from `ClyQueryViewMorph` | Spec panes (Phase 2) | M |
-| R-03 | Decorations as descriptions instead of direct cell changes (per family: groups, methods, classes, packages, plugin decorators) | Spec panes (Phase 2) | L, split per family |
+| R-02 | Extract the selection rules (desired/symbolic, silent, highlight) from `ClyQueryViewMorph` | Spec panes (Phase 4) | M |
+| R-03 | Decorations as descriptions instead of direct cell changes (per family: groups, methods, classes, packages, plugin decorators) | Spec panes (Phase 4) | L, split per family |
 | R-04 | Commands give presentation hints instead of building morphs | Spec toolbar (Phase 3) | S |
 | R-05 | Tool lifecycle contract independent of `ClyBrowserToolMorph` (so a presenter can be a tab) | Spec notebook (Phase 3) | M |
 
