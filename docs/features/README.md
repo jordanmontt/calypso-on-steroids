@@ -190,6 +190,7 @@ The 397 entries are in [command-catalogue.md](command-catalogue.md). Command *be
 | CMD-11 | Legacy class annotations | Deprecated, removed in Pharo 16. | `Commander-Calypso-Compatibility` | code | Dropped |
 | SEL-07 | Ensure a selection after updates | Only panes that forbid deselection select an item by themselves, and every pane of the full browser allows it; only the retired query browser (D-08) used it. | Deny deselection on a pane and call `ensureSelectedItemIfNeeded` when it gets items (`ClyQueryViewMorph`). |
 | HIS-05 | Pluggable history class | `ClyNavigationHistory` has no subclass, so the setting offers a single choice. | A class-side setting naming the history class (`ClyBrowserMorph class>>settingsNavigationHistoryOn:`). |
+| SET-02 | Navigation history class (setting) | The setting of HIS-05: one class to choose from. | Comes back with HIS-05. |
 
 ## 11. Table decorations (DEC)
 
@@ -253,7 +254,7 @@ In Pharo 15 the user-visible query browser is **`StMethodBrowser`** (NewTools, S
 | ID | Setting | Implementation | Tier |
 |---|---|---|---|
 | SET-01 | Show the project view by default | `ClyFullBrowserMorph class>>settingsGroupOn:` | P |
-| SET-02 | Navigation history class | `ClyBrowserMorph class>>settingsNavigationHistoryOn:` | P |
+| SET-02 | Navigation history class | `ClyBrowserMorph class>>settingsNavigationHistoryOn:` | Dropped |
 | SET-03 | Show line numbers for all browsers (default of each editor) | `ClyTextLineNumbersSwitchMorph class>>settingsOn:` | P |
 | SET-04 | Drag-and-drop expansion delay | `ClyQueryViewMorph class>>settingsDragAndDropDelayOn:` | P |
 | SET-05 | Order of variables and of inherited-method classes (superclass first or not) | `ClySubclassHierarchy class>>settingsOn:` (two settings) | P |
@@ -278,7 +279,7 @@ Details and reproduction in the [walkthrough](walkthrough.md#bugs-found-during-t
 
 ## Dropped features
 
-Decided with you on 2026-11-23 and 2026-11-24 (D-06). A dropped feature can come back later: its ID is kept, and this table says what it would take.
+Decided with you on 2026-11-23, 2026-11-24 and 2026-12-01 (D-06). A dropped feature can come back later: its ID is kept, and this table says what it would take.
 
 | ID | Feature | Why dropped | To add it back |
 |---|---|---|---|
