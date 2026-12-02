@@ -26,7 +26,7 @@ Related documents:
 - Calypso's UI test suites pass (159 tests, 1 skipped).
 - **Senders, implementors and references already open `StMethodBrowser`** (NewTools, Spec), not `ClyQueryBrowserMorph`. The old route to Calypso's query browser is broken (bug B-02). The query browser is therefore mostly out of scope (D-08).
 - Dialogs used by Calypso (find class, choose package, confirmations) are already Spec.
-- Using the browser revealed four bugs of today's Calypso (B-01..B-05, see the walkthrough). They become acceptance scenarios and small Pharo PRs.
+- Using the browser revealed bugs of today's Calypso (B-01..B-12, see the walkthrough). They become acceptance scenarios of the Spec browser; those in code the Spec browser reuses are also fixed by small Pharo PRs (E1).
 
 ## Strategy
 
@@ -78,9 +78,9 @@ Detailed step by step in **[before-coding.md](before-coding.md)** (why, what, ou
 |---|---|---|
 | A — Agree | A1 review and commit the docs (PR 0.1) and run 8 manual keyboard/drag checks; A2 decisions; A3 working process | Agreed docs, decisions, working process, `upstream.md` (done) |
 | B — Infrastructure | B1 baseline + rebuild recipe (PR 0.2); B2 CI; B3 driver spike S-5 (PR 0.3); B4 inventory tooling and progress board (PR 0.4) | Reproducible image, CI, drivers proven, catalogue checked weekly |
-| C — Specify | C1 feature sheets per area, with scenarios (PRs 0.6a–h); C2 Morphic driver + first scenarios (PR 0.7); C3 command placement parity check | Reviewed scenarios, safety net on today's browser |
+| C — Specify | C1 feature sheets per area, with scenarios (PRs 0.6a–h); C2 Morphic driver + first scenarios (PR 0.7, closed with SEL/HIS/TAB); C3 command placement: the registry compared once with the Morphic browser | Reviewed scenarios, a frozen safety net on today's browser |
 | D — Unknowns | D1 spikes S-1..S-4; D2 design notes: architecture, browser protocol, R-01..R-05, query browser | Spike notes, approved designs, D-02 and D-08 decided |
-| E — Upstream first | E1 Pharo PRs for bugs B-01..B-05; E2 Spec issues for the confirmed gaps (fixed iteratively, when a step needs them) | Bug PRs and Spec issues open |
+| E — Upstream first | E1 Pharo PRs for the bugs in shared code (B-04, B-05, B-08..B-11) and the Scopes tool (B-02); E2 Spec issues for the confirmed gaps (fixed iteratively, when a step needs them) | Bug PRs and Spec issues open |
 
 Estimated 6–7 weeks for one developer, less in parallel. Phase 2 PRs 2.1–2.2 may start earlier (after B1, B2, S-4 and the architecture note) if you want the first deliverable sooner.
 
@@ -104,7 +104,7 @@ In parallel, the Spec upstream PRs found in Phase 1 (notebook header actions and
 
 ### Phase 3 — Calypso refactorings (PRs to Pharo)
 
-Each starts with a design note (`docs/design/R-0x.md`) agreed with you, then small PRs to `pharo-project/pharo`, each keeping the Morphic browser and its tests green (and the Morphic acceptance scenarios of 0.7). Order follows the needs of Phase 4.
+Each starts with a design note (`docs/design/R-0x.md`) agreed with you, then small PRs to `pharo-project/pharo`, each keeping the Morphic browser and its tests green (and the frozen Morphic acceptance scenarios of 0.7). Each PR brings tests on the Calypso code it changes, in Calypso's test packages (T-11). Order follows the needs of Phase 4.
 
 | Ref | Refactoring | Needed by |
 |---|---|---|
@@ -131,7 +131,7 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity.
 | 4.7 | Navigation history, spawn, across-window history, window title, close with dirty tools | HIS-*, BRW-03..05 | M | yes |
 | 4.8 | Drag and drop | CMD-06, PKG-07/08, MGP-08/09, MTH-07, CLS-10 | M | yes |
 | 4.9 | Find class / find method dialogs | CLS-09, MTH-06 | M | yes |
-| 4.10 | Query results: no port of `ClyQueryBrowserMorph` (D-08); the Spec browser opens `StMethodBrowser` like today, and the remaining old entry points are routed to it (bug B-02 fixed upstream in E1) | QRY-* | S | yes |
+| 4.10 | Query results: no port of `ClyQueryBrowserMorph` (D-08); the Spec browser opens `StMethodBrowser` like today, and its own class searches (QRY-02) show their results without `spawnQueryBrowserOn:` (B-02; the Scopes tool is fixed upstream in E1) | QRY-* | S | yes |
 | 4.11 | Live update on system changes, async groups with activity indicator | UPD-*, MGP-02 | M | yes |
 | 4.12 | Plugins, scoped mode, Ring environments, settings | BRW-08..10, SET-* | M | yes |
 
@@ -167,7 +167,7 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity.
 | D-01 | Package and class naming | **Decided (2026-11-23):** packages `Calypso-Spec-*`, class prefix `ClySp` |
 | D-02 | Panes: embed in the Morphic browser too, or only in the new shell | **Decided (2026-11-19):** the cheapest option with the least throw-away code. Embedding exists only to ship small Spec pieces early; if spike S-1 shows that embedding a pane needs glue code, panes are not embedded and go only into the new shell. The main goal is a good Calypso in Spec. |
 | D-03 | Where acceptance tests live once in Pharo | **Decided (2026-11-19):** they are plain SUnit, so they move into Pharo with the code |
-| D-04 | Write the Morphic driver to pin behaviour before refactoring Calypso | **Decided (2026-11-19):** yes, limited to SEL, HIS, TAB and the areas R-0x touch. Always TDD: the pinning test is written and green before the refactoring starts. |
+| D-04 | Write the Morphic driver to pin behaviour before refactoring Calypso | **Decided (2026-11-19):** yes, limited to SEL, HIS, TAB and the areas R-0x touch. **Revised (2026-12-02),** after talking with the Pharo maintainers: the Morphic driver is thrown away with the Morphic Calypso, so it stays as it is (SEL, HIS, TAB, frozen) and the effort goes to the Spec driver. A change to Calypso's code gets tests on that code only, in Calypso's test packages (T-11). Always TDD. |
 | D-05 | Target Pharo version | **Decided (2026-11-19):** Pharo 15 |
 | D-06 | Features we may drop | **Decided (2026-11-23):** drop BRW-06 (window groups) and CMD-11 (legacy class annotations); **(2026-11-24)** also SEL-07 (ensure a selection, unused in the full browser) and HIS-05 (pluggable history class, no alternative exists); **(2026-12-01)** also SET-02, the setting of HIS-05; **(2026-12-02)** also BRW-11 (focus between panes, never reached). Listed in the inventory's [Dropped features](features/README.md#dropped-features) with what it takes to add them back. |
 | D-07 | MVP scope (M tier) | **Decided (2026-11-23):** as marked in the inventory, plus BRW-10, PKG-09, PKG-10, TAB-13 and ENT-04 moved to M. |
@@ -180,7 +180,7 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity.
 |---|---|
 | The drivers cannot drive trees, menus or keys reliably | Spike S-5 first; logic tested through the registry; real key presses and drags checked by hand (T-09) |
 | Upstream PRs (Spec, Pharo) take long to merge | Start them early (Phase 1), keep them small, keep a documented local workaround only while waiting |
-| Calypso refactorings break the Morphic browser | Design notes first, Morphic acceptance scenarios (0.7), Calypso suites, small PRs |
+| Calypso refactorings break the Morphic browser | Design notes first, tests on the changed code (T-11), Calypso suites, the frozen Morphic scenarios (0.7), small PRs |
 | Performance of Spec trees on large results | Measure in S-1/S-2; lazy children and query cursors; budgets in Phase 5 |
 | Morphic tools from other projects (BeautifulComments, DA, Roassal) | Host them through `SpMorphPresenter` until they are replaced by Spec presenters (P-05) |
 | Scope creep (redesigning the browser) | Parity first; improvements are listed as separate, later proposals |
@@ -191,7 +191,7 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity.
 Two tools, decided on 2026-11-19, keep the work understandable and verifiable:
 
 - **[Feature sheets](features/sheets/README.md)**, one per area: the complete specification of every feature (behaviour, code entry points, edge cases, scenarios). You review each sheet before any code for that area; the agent works only from reviewed sheets.
-- **The [progress board](progress.md)**, generated from the inventory and the sheets, and checked at every PR: per area and feature, the scenarios, those with a test, and the manual checks you did. Whether the tests pass on Morphic and on Spec is added with the drivers (C2). It answers "where are we?" without trusting anyone's summary.
+- **The [progress board](progress.md)**, generated from the inventory and the sheets, and checked at every PR: per area and feature, the scenarios, those with a test, and the manual checks you did. Whether the tests pass on Spec is added with the Spec driver. It answers "where are we?" without trusting anyone's summary.
 
 ## Working agreement
 
@@ -214,4 +214,4 @@ Two tools, decided on 2026-11-19, keep the work understandable and verifiable:
 | Pain points | `pain-points.md` |
 | Model untouched, or refactored separately and merged in Pharo first | `pain-points.md` R-01..R-05, Phase 3, working agreement 4 |
 | Never patch Spec here | `spec-gaps.md` rule, guidelines rule 5 |
-| Nothing breaks in Pharo | Experimental setting, Calypso suites, Morphic driver, Phase 6 deprecation cycle |
+| Nothing breaks in Pharo | Experimental setting, Calypso suites and the tests we add to them (T-11), Phase 6 deprecation cycle |

@@ -1,6 +1,6 @@
 # QRY: query results
 
-Status: **reviewed** 2026-12-01 (QRY-02 checked before the fix; its manual check is redone after it). Code read on Pharo 15 (sources `b7a73b3`), 2026-12-01.
+Status: **reviewed** 2026-12-01 (QRY-02 checked in Calypso; its manual check is redone in the Spec browser). Code read on Pharo 15 (sources `b7a73b3`), 2026-12-01.
 
 Where the results of a query go: senders, implementors, references, and the searches of the editor. In Pharo 15 they open **`StMethodBrowser`** (NewTools, already Spec), registered as the tool `#messageList`. Calypso's own query browser, `ClyQueryBrowserMorph`, is still in the image, but nothing in the UI opens it any more (QRY-03). Decision D-08: port nothing, send every query to `StMethodBrowser`.
 
@@ -31,7 +31,7 @@ The other commands are the same call with another selector; C3 covers them with 
 
 ## QRY-02: Code search for classes (M, to fix)
 
-**Behaviour.** In a method editor, with a word selected, Code search ▸ "class names containing it" lists the classes whose name contains the word, and "class comments containing it" the classes whose comment contains it. Today both open a debugger, "`StMethodBrowser class` did not understand `#on:systemScope:`" (B-02). The Spec browser shows the classes instead. Where it shows them is not decided yet: `StMethodBrowser` lists only methods (see Notes).
+**Behaviour.** In a method editor, with a word selected, Code search ▸ "class names containing it" lists the classes whose name contains the word, and "class comments containing it" the classes whose comment contains it. Today both open a debugger, "`StMethodBrowser class` did not understand `#on:systemScope:`" (B-02). Calypso is not fixed (2026-12-02): the Spec browser shows the classes instead. Where it shows them is not decided yet: `StMethodBrowser` lists only methods (see Notes).
 
 **How to trigger.** Select a word in a method editor, right click, Code search ▸ "class names containing it" or "class comments containing it".
 
@@ -44,13 +44,13 @@ The other commands are the same call with another selector; C3 covers them with 
 
 **Existing tests.** None for the searches. `NavigationInteractionTest>>testBrowseMethodViaImplementorActuallyBrowseTheClass` reaches the crash through another caller, but it is skipped.
 
-**Scenarios.** Both are to complete once E1 decides where the classes are shown.
+**Scenarios.** Both run on the Spec browser; to complete once we decide where the classes are shown.
 - `QRY-02.a` Given classes `CosFooBar` and `CosFooBaz`, when I select `CosFoo` in a method editor and run Code search ▸ "class names containing it", then both classes are shown and no debugger opens.
 - `QRY-02.b` Given a class whose comment contains `zzMarker`, when I select `zzMarker` in a method editor and run Code search ▸ "class comments containing it", then that class is shown and no debugger opens.
 
-**Manual check.** Both searches once B-02 is fixed. Before the fix, confirmed by you on 2026-12-01: "class names containing it" opens the debugger.
+**Manual check.** Both searches in the Spec browser. In Calypso, confirmed by you on 2026-12-01: "class names containing it" opens the debugger.
 
-**Notes.** B-02 itself is fixed upstream in E1, with its own test in the Pharo pull request; the old `spawnQueryBrowserOn:` is not part of the Spec browser. Where the class results go is the open question for E1: `StMethodBrowser` cannot list classes. Options to weigh then: the Spec browser's own class filter (FLT), the Spotter, or a small class-result window.
+**Notes.** The old `spawnQueryBrowserOn:` is not part of the Spec browser, and Calypso's editor is not fixed. The Scopes tool's two callers are fixed upstream in E1, with their own test in the Pharo pull request. Where the class results go is the open question for the Spec browser: `StMethodBrowser` cannot list classes. Options to weigh then: the Spec browser's own class filter (FLT), the Spotter, or a small class-result window.
 
 ## QRY-03: Calypso's own query browser (decision D-08)
 

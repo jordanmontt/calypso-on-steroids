@@ -76,7 +76,7 @@ Cmd+T, Cmd+R, Cmd+F, Cmd+E,M are each declared by several commands in overlappin
 
 ## Refactorings of Calypso needed before the Spec work (summary)
 
-These are PRs to **pharo-project/pharo** (Calypso lives there). Each one: no behaviour change, the Morphic browser keeps passing its 159 UI tests and our Morphic acceptance tests, and it is merged before the Spec step that needs it.
+These are PRs to **pharo-project/pharo** (Calypso lives there). Each one: no behaviour change, tests on the code it changes in Calypso's test packages (T-11), the Morphic browser keeps passing its 159 UI tests and our frozen Morphic acceptance tests, and it is merged before the Spec step that needs it.
 
 | Id | Refactoring | Needed by | Size |
 |---|---|---|---|

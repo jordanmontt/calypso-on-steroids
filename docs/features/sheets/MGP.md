@@ -205,7 +205,7 @@ A computed group is listed only when one of the selected classes' methods belong
 **Scenarios.**
 - `MGP-11.a` Given B, subclass of A, with "instance side" expanded, when I invert the hierarchy, then B is listed before A.
 - `MGP-11.b` Given "Vars" mode on B, when I invert the hierarchy, then B's variables are listed before A's.
-- `MGP-11.c` Given the hierarchy inverted, when I invert it again, then A is listed before B again. Today it is not (bug B-09): an expected failure on Morphic.
+- `MGP-11.c` Given the hierarchy inverted, when I invert it again, then A is listed before B again. Today it is not (bug B-09, fixed in Calypso in E1).
 
 **Manual check.** None.
 

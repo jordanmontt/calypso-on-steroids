@@ -70,7 +70,7 @@ How the user narrows a pane to the items they look for. Two FastTable functions 
 
 **Manual check.** None, if the test settles it.
 
-**Notes.** If the test shows the selection is lost, the scenario becomes a bug (expected failure on Morphic), to discuss with you.
+**Notes.** If the Spec browser's test shows the selection is lost in Calypso's code, the scenario becomes a bug, to discuss with you.
 
 
 ## FLT-04: Enter and Escape in filter fields (P)
