@@ -1,6 +1,6 @@
 # CLS: class pane
 
-Status: **reviewed** 2026-11-25 (manual checks done for CLS-09, 11). Code read on Pharo 15 build 145, 2026-11-24.
+Status: **reviewed** 2026-11-25 (manual checks done for CLS-09, 11; CLS-06 on 2026-12-02). Code read on Pharo 15 build 145, 2026-11-24.
 
 The second pane: the classes of the selected packages, or a hierarchy around the selected class. Its selection decides the method groups and methods shown (SEL-05).
 
@@ -73,7 +73,7 @@ The second pane: the classes of the selected packages, or a hierarchy around the
 
 **Scenarios.** In the DEC sheet.
 
-**Manual check.** The look of each kind of row.
+**Manual check.** The look of each kind of row. Checked 2026-12-02.
 
 ## CLS-07: Class filter (M)
 

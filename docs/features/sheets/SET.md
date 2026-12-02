@@ -1,6 +1,6 @@
 # SET: settings
 
-Status: **reviewed** 2026-12-01 (the SET-04 manual check is still to do). Code read on Pharo 15 (sources `b7a73b3`), 2026-12-01.
+Status: **reviewed** 2026-12-01 (SET-04 checked 2026-12-02). Code read on Pharo 15 (sources `b7a73b3`), 2026-12-01.
 
 The settings of the group Code Browsing ▸ Calypso Browser, in the Settings browser. Each is declared by a `<systemsettings>` method and kept on the class side of the class that reads it, so it applies to every browser, and to a new browser or editor, not to the open ones (except SET-05, which changes a shared hierarchy).
 
@@ -64,7 +64,7 @@ The checkbox itself is `EDT-08.b`.
 
 **Scenarios.** None: the expansion is checked by hand with PKG-07 (T-09).
 
-**Manual check.** With the delay set to 3000, drag a class over a collapsed package: it expands after about three seconds, not one and a half.
+**Manual check.** With the delay set to 3000, drag a class over a collapsed package: it expands after about three seconds, not one and a half. Checked 2026-12-02.
 
 **Notes.** The delay is in milliseconds, compared with `Time microsecondsSince:` (`* 1000`).
 

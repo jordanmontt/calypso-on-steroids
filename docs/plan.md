@@ -130,7 +130,7 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity.
 | 4.6 | Toolbar with mode switches (R-04): projects/scoped, hierarchy/traits, instance/class side, methods/vars | BRW-12, PKG-03, CLS-02/03, MGP-04/05 | M | yes |
 | 4.7 | Navigation history, spawn, across-window history, window title, close with dirty tools | HIS-*, BRW-03..05 | M | yes |
 | 4.8 | Drag and drop | CMD-06, PKG-07/08, MGP-08/09, MTH-07, CLS-10 | M | yes |
-| 4.9 | Find class / find method dialogs, keyboard focus between panes | CLS-09, MTH-06, BRW-11 | M | yes |
+| 4.9 | Find class / find method dialogs | CLS-09, MTH-06 | M | yes |
 | 4.10 | Query results: no port of `ClyQueryBrowserMorph` (D-08); the Spec browser opens `StMethodBrowser` like today, and the remaining old entry points are routed to it (bug B-02 fixed upstream in E1) | QRY-* | S | yes |
 | 4.11 | Live update on system changes, async groups with activity indicator | UPD-*, MGP-02 | M | yes |
 | 4.12 | Plugins, scoped mode, Ring environments, settings | BRW-08..10, SET-* | M | yes |
@@ -169,7 +169,7 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity.
 | D-03 | Where acceptance tests live once in Pharo | **Decided (2026-11-19):** they are plain SUnit, so they move into Pharo with the code |
 | D-04 | Write the Morphic driver to pin behaviour before refactoring Calypso | **Decided (2026-11-19):** yes, limited to SEL, HIS, TAB and the areas R-0x touch. Always TDD: the pinning test is written and green before the refactoring starts. |
 | D-05 | Target Pharo version | **Decided (2026-11-19):** Pharo 15 |
-| D-06 | Features we may drop | **Decided (2026-11-23):** drop BRW-06 (window groups) and CMD-11 (legacy class annotations); **(2026-11-24)** also SEL-07 (ensure a selection, unused in the full browser) and HIS-05 (pluggable history class, no alternative exists); **(2026-12-01)** also SET-02, the setting of HIS-05. Listed in the inventory's [Dropped features](features/README.md#dropped-features) with what it takes to add them back. |
+| D-06 | Features we may drop | **Decided (2026-11-23):** drop BRW-06 (window groups) and CMD-11 (legacy class annotations); **(2026-11-24)** also SEL-07 (ensure a selection, unused in the full browser) and HIS-05 (pluggable history class, no alternative exists); **(2026-12-01)** also SET-02, the setting of HIS-05; **(2026-12-02)** also BRW-11 (focus between panes, never reached). Listed in the inventory's [Dropped features](features/README.md#dropped-features) with what it takes to add them back. |
 | D-07 | MVP scope (M tier) | **Decided (2026-11-23):** as marked in the inventory, plus BRW-10, PKG-09, PKG-10, TAB-13 and ENT-04 moved to M. |
 | D-08 | `ClyQueryBrowserMorph`: port it, or retire it in favour of `StMethodBrowser` (already used for senders/implementors/references) | **Decided (2026-11-19):** retire it: route its remaining entry points to `StMethodBrowser`, port nothing |
 | D-09 | Acceptance test framework | **Decided (2026-11-19):** SUnit with a browser driver (see [testing-plan.md](testing-plan.md)) |
