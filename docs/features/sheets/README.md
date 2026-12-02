@@ -1,6 +1,6 @@
 # Feature sheets
 
-The [inventory](../README.md) lists the 143 features in one line each. A **feature sheet** describes the features of one area (PKG, CLS, MGP, MTH, SEL, HIS, TAB, EDT, CMD, DEC, FLT, QRY, UPD, ENT, SET, BRW) completely, so that:
+The [inventory](../README.md) lists the 142 features in one line each. A **feature sheet** describes the features of one area (PKG, CLS, MGP, MTH, SEL, HIS, TAB, EDT, CMD, DEC, FLT, QRY, UPD, ENT, SET, BRW) completely, so that:
 
 - **you** understand each feature and the code behind it, and approve the behaviour we keep;
 - **the agent** has a full specification and never has to guess;

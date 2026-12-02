@@ -8,7 +8,7 @@ Calypso is the tool every Pharo developer uses all day, and this code goes to th
 
 - **T-01. Always TDD.** The failing test is written first, then the code. Before a refactoring of Calypso, the test that pins today's behaviour is written and green first, and stays green after the refactoring.
 - **T-02. You validate everything before a commit.** Nothing is committed (here or upstream) until you have reviewed the code and the tests, and you have done the manual checks of that change. See [the validation workflow](#validation-workflow-for-each-pr).
-- **T-03. SUnit only, no Hera for now.** Acceptance tests are plain SUnit tests written through a browser driver. They need no new dependency, so they can move to Pharo with the code and run in Pharo's CI. Hera can be added later as a layer over the same driver if it becomes worth it.
+- **T-03. SUnit only.** Acceptance tests are plain SUnit tests written through a browser driver. They need no new dependency, so they can move to Pharo with the code and run in Pharo's CI.
 - **T-04. Tests use fixtures, never the live image.** The Calypso test packages already provide them (`Calypso-SystemQueries-Tests-P1WithHierarchy`, `-P5WithTags`, `ClyClassScriptsExample`…). New fixtures go to a dedicated fixtures package.
 - **T-05. Tests are clean.** A test that opens a window closes it, and leaves no extra windows or processes (checked by the test base class). No `Delay` waits: a test waits for the UI to be idle through a helper (pain point P-08).
 
@@ -123,7 +123,7 @@ Both menus are built by a data source's `menuColumn:row:`, so the two drivers ca
 |---|---|
 | T-01 | Always TDD, pinning tests before refactorings |
 | T-02 | Nothing is committed before your review and manual checks |
-| T-03 | SUnit with a browser driver; no Hera for now |
+| T-03 | SUnit with a browser driver |
 | T-04 | Fixtures only |
 | T-05 | No window or process leaks; no `Delay` waits |
 | T-06 | Two drivers; Morphic driver limited to what the refactorings touch |

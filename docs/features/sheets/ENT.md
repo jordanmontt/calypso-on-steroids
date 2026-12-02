@@ -85,11 +85,3 @@ The tab action is `TAB-07.b`; browsing a commit is BRW-10.
 **Manual check.** ⌘S on a package of a real repository: the Iceberg commit window opens on it. Versions on one of its methods: the version history opens. Checked 2026-12-01: both open.
 
 **Notes.** `RGEnvironment>>browseAs:` names `ClyFullBrowserMorph`: Iceberg's Browse commands will keep opening Calypso even when the Spec browser is the default. To route them, `browseAs:` must ask the registry or the Spec browser must offer the same entry; to decide with BRW-10.
-
-## ENT-05: Hera commands (X)
-
-**Behaviour.** Hera, an external project, adds its own commands to the browser.
-
-**Code.** Not in the image: no Hera package is loaded.
-
-**Scenarios.** None: external, and Hera is not used for now (D-09).

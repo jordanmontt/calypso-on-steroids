@@ -45,7 +45,7 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | FLT | 5 | 3 | 2 | 0 | reviewed 2026-11-30 | 8 | 0 | 3 of 3 |
 | QRY | 1 | 1 | 0 | 0 | reviewed 2026-12-01 | 3 | 0 | 0 of 1 |
 | UPD | 5 | 3 | 2 | 0 | reviewed 2026-12-01 | 7 | 0 | — |
-| ENT | 4 | 3 | 0 | 1 | reviewed 2026-12-01 | 8 | 0 | 1 of 1 |
+| ENT | 3 | 3 | 0 | 0 | reviewed 2026-12-01 | 8 | 0 | 1 of 1 |
 | SET | 5 | 0 | 5 | 0 | — | — | — | — |
 
 ### PKG
@@ -236,5 +236,4 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | ENT-01 | M | 1 | 0 | — |
 | ENT-02 | M | 5 | 0 | — |
 | ENT-04 | M | 2 | 0 | done |
-| ENT-05 | X | 0 | 0 | — |
 
