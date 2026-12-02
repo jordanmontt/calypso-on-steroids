@@ -16,11 +16,11 @@ Steps of [before-coding.md](before-coding.md). Updated in the commit that starts
 | B3 Driver spike S-5 | done 2026-11-23 | `512c364`, `3d53a63`, `be96c4c`, `c04f24b` |
 | B4 Command catalogue generator and check | done 2026-11-23; the board generator moved to C1, the screenshot harness dropped | `fafa99c`, `a9c0091`, `01001c3`, `7518748` |
 | C1 Feature sheets per area, and the board generator with the first sheet | **done** 2026-12-02: all 16 sheets reviewed, board generated | `0231fd0`, `a8fb5a0`, `6f6f369`, `269c045`, `9e68fd7` |
-| C2 Morphic driver and first scenarios | **in progress**: the driver, and the SEL, HIS and TAB scenarios green (PR 0.7 merged); the DEC and FLT scenarios next | `cb8c64f` … `ae02d54` |
-| C3 Command placement parity | not started (needs B4) | — |
+| C2 Morphic driver and first scenarios | **closed** 2026-12-02: the driver, and the SEL, HIS and TAB scenarios green (PR 0.7 merged), frozen; the rest replaced by tests in Calypso's packages (T-11) | `cb8c64f` … `ae02d54` |
+| C3 Command placement parity | not started: the registry compared once with the Morphic browser; the test comes with the first Spec pane | — |
 | D1 Spikes S-1..S-4 | not started | — |
 | D2 Design notes | not started (needs D1) | — |
-| E1 Calypso bug fixes B-01..B-05 | not started | — |
+| E1 Bug fixes in shared code (B-04, B-05, B-08..B-11) and the Scopes tool (B-02) | not started | — |
 | E2 Spec issues for confirmed gaps | not started (needs D1) | — |
 
 ## Board

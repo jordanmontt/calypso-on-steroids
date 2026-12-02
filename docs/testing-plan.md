@@ -16,7 +16,7 @@ Calypso is the tool every Pharo developer uses all day, and this code goes to th
 
 | # | Layer | What it protects | Runs |
 |---|---|---|---|
-| 1 | **Existing Calypso suites** (about 800 tests, 159 of them UI tests, all green on 2026-11-16) | Today's browser and model | Every Calypso PR to Pharo, and our CI |
+| 1 | **Existing Calypso suites** (about 800 tests, 159 of them UI tests, all green on 2026-11-16), and the tests we add to them | Today's browser and model; each Calypso change we make (T-11) | Every Calypso PR to Pharo, and our CI |
 | 2 | **Unit tests** | Each new class: model objects from the refactorings, presenters, helpers | CI, every PR |
 | 3 | **Acceptance tests** | What the user sees and does, one or more tests per feature of the [inventory](features/README.md) | CI, every PR |
 | 4 | **Command placement parity** (generated) | The 397 command entries appear in the same places in Spec as in Morphic | CI, every PR |
@@ -24,7 +24,7 @@ Calypso is the tool every Pharo developer uses all day, and this code goes to th
 
 ### 1. Existing Calypso suites
 
-They are not changed by us, except to add tests. A Calypso refactoring PR (R-01..R-05) or bug fix (B-01..B-05) to Pharo must keep all of them green.
+They are not changed by us, except to add tests. A Calypso refactoring PR (R-01..R-05) or bug fix (E1) to Pharo must keep all of them green, and adds tests on the code it changes (T-11).
 
 ### 2. Unit tests
 
@@ -58,8 +58,8 @@ driver ──┬── Morphic driver : today's ClyFullBrowserMorph, through its
          └── Spec driver    : the new Spec browser, through its presenters
 ```
 
-- Each acceptance test class has two concrete subclasses, one per driver, so **the same tests run on both browsers**. A test that passes on Morphic and on Spec proves parity for that feature.
-- **T-06. The Morphic driver is limited** (decision D-04): it covers selection, history, tabs, and the areas touched by the refactorings R-01..R-05. Its job is to pin today's behaviour before we change Calypso. The Spec driver covers everything.
+- Each acceptance test class is written in browser terms and has one concrete subclass per driver, so the same tests can run on both browsers.
+- **T-06. The Morphic driver is frozen** (decision D-04, revised 2026-12-02 after talking with the Pharo maintainers): it is thrown away with the Morphic Calypso, so the effort goes to the Spec driver and the Spec browser. It keeps what exists: the driver and the selection, history and tab tests (54 tests, green in CI, with their two expected failures, B-01 and B-06). No new Morphic tests are written, and the Spec driver covers everything.
 - A test that only makes sense in one browser lives only in that browser's class.
 - No interface class: a test checks that both drivers understand the same selectors.
 
@@ -82,14 +82,19 @@ Both menus are built by a data source's `menuColumn:row:`, so the two drivers ca
 
 **Scenarios first, as text.** **T-08.** Before tests are written for an area, the scenarios are listed in plain English (in the [feature sheet](features/sheets/README.md) of the area, e.g. "Given a class with a selected method, when I select a subclass, then the same method is selected"). You review them: is this the behaviour we want to keep? Each scenario then becomes a test, written first (red) in the PR that implements it.
 
-**Known bugs.** The four bugs found (B-01..B-05) get tests describing the *correct* behaviour. On Morphic they are marked as expected failures until the Pharo fix is merged; the Spec browser must pass them.
+**Known bugs.** The bugs found (B-01..B-12) are not fixed in the Morphic browser. Each is a requirement of the Spec browser, with a test describing the *correct* behaviour, run on the Spec driver. No new expected failures are written on Morphic: they go stale.
+- A bug whose cause is in code the Spec browser reuses (commands, queries, the hierarchy) is fixed in that code, as an early Pharo PR (E1), with a test in Calypso's test package (T-11): B-04, B-05, B-08, B-09, B-10, B-11.
+- A bug whose cause is in the Morphic UI only disappears with it: B-01, B-06, B-12, and B-02 in the editor's searches.
+- B-02 also crashes the Scopes tool (NewTools), which the Spec browser does not replace: fixed in NewTools, in E1.
+
+**Changes to Calypso.** **T-11.** When we change Calypso's own code (a refactoring R-01..R-05, or a bug fix in E1), the change gets tests on the code it changes, and only that code: unit tests on the classes it touches, not through a browser driver, written first. They go into the `-Tests` package of the changed Calypso package, in the same Pharo PR. This repository keeps no copy of them, and they are not on the progress board.
 
 ### 4. Command placement parity (generated)
 
 397 command entries cannot be tested by hand, and their behaviour is already covered by Calypso's tests and is UI-independent. What we check is their **placement**:
 
 - For a set of fixture contexts (a package, a class, a class side, a protocol, a method, several methods…), the test asks `ClyCommandRegistry` what each interaction should offer (context menu tree, toolbar, shortcuts, table icons, tab actions, double click, drop targets), and compares it with what the browser under test offers.
-- It is written first against the Morphic browser, where it must pass, then runs on Spec.
+- The reference (what `ClyCommandRegistry` answers) is checked once against the Morphic browser, by a throw-away comparison that is not kept as a test; the mismatches are recorded in the C3 notes. The test itself is written for the Spec browser only, when its first pane exists.
 - Each kind of interaction also gets one hand-written acceptance test (open a menu and run an item, run a shortcut, click a table icon, double-click, drop, tab action), plus one per shared shortcut (CMD-02, pain point P-11).
 - A weekly CI job, apart from the build, reports when Calypso adds or removes a command (the catalogue no longer matches the latest Pharo 15), so a new command never silently goes missing from the Spec UI.
 
@@ -104,7 +109,7 @@ Both menus are built by a data source's `menuColumn:row:`, so the two drivers ca
 ## Validation workflow for each PR
 
 1. **Scenarios agreed.** The PR's scenarios are in the reviewed feature sheets (for refactorings: the behaviour to pin).
-2. **Red.** I write the tests first and show them failing (or, for a refactoring, show the pinning tests green on today's code).
+2. **Red.** I write the tests first and show them failing (for a refactoring of Calypso: the tests on the code it changes, T-11, green before the change when they pin today's behaviour).
 3. **Green.** I write the code until the new tests pass.
 4. **Everything else still green.** I run, in the image: our unit and acceptance tests, the parity test, and the Calypso suites.
 5. **Your review.** I open the changes for you in the image (Obscure Code Reviewer) and give you the list of manual checks with exact steps.
@@ -121,13 +126,14 @@ Both menus are built by a data source's `menuColumn:row:`, so the two drivers ca
 
 | Id | Point |
 |---|---|
-| T-01 | Always TDD, pinning tests before refactorings |
+| T-01 | Always TDD; a refactoring of Calypso starts with tests on the code it changes |
 | T-02 | Nothing is committed before your review and manual checks |
 | T-03 | SUnit with a browser driver |
 | T-04 | Fixtures only |
 | T-05 | No window or process leaks; no `Delay` waits |
-| T-06 | Two drivers; Morphic driver limited to what the refactorings touch |
+| T-06 | Two drivers; the Morphic driver is frozen (54 tests), the Spec driver covers everything |
 | T-07 | Sheets link scenarios to tests; tests carry no doc IDs; the progress board is generated from the sheets |
 | T-10 | Shipped code and tests never depend on or refer to the docs (no doc IDs, links or files); the docs are not shipped. PRs may reference the docs |
 | T-08 | Scenarios as plain text in the feature sheets, reviewed by you before their tests |
 | T-09 | Keyboard and drag and drop: logic tested automatically, real gestures checked by you per PR with exact steps |
+| T-11 | Changes to Calypso: tests on the changed code only, in Calypso's own test packages, in the same Pharo PR |

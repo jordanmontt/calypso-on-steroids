@@ -15,13 +15,13 @@ flowchart TD
   B1 --> B3[B3 Driver spike S-5]
   B1 --> B4[B4 Command catalogue]
   A2 --> C1[C1 Feature sheets per area]
-  B3 --> C2[C2 Morphic driver + first scenarios]
+  B3 --> C2[C2 Morphic driver + first scenarios, closed]
   C1 --> C2
   B4 --> C3[C3 Command parity check]
   A1 --> D1[D1 Spikes S-1..S-4]
   D1 --> D2[D2 Design notes: architecture, browser protocol, R-01..R-05]
   D1 --> E2[E2 Spec issues for confirmed gaps]
-  A1 --> E1[E1 Calypso bug fixes B-01..B-05]
+  A1 --> E1[E1 Fixes in shared code: six bugs, Scopes tool]
   C2 --> G{Ready-to-code gate}
   C3 --> G
   D2 --> G
@@ -90,21 +90,22 @@ Committed to `main` on 2026-11-23 (`fafa99c`..`7518748`): `CosCommandCatalogue`,
 - **Effort.** 8–10 days.
 - **You.** Review each PR: do you understand the feature and its code? Is this the behaviour you want to keep? Questions you raise are answered in the sheet itself.
 
-### C2. Morphic driver and the first executable scenarios (PR 0.7, if D-04 = yes)
+### C2. Morphic driver and the first executable scenarios (PR 0.7) — closed
 
-- **Why.** The Calypso refactorings (R-01..R-05) change the Morphic browser. Executable scenarios on the Morphic browser tell us immediately if a refactoring changes behaviour. They also prove the tests before the Spec browser exists.
-- **What.** `ClyMorphicBrowserDriver` built on the browser API, starting from the spike tests of B3, tests for the SEL, HIS and TAB scenarios, and the areas touched by R-02/R-03 (pane selection and decorations). Bug scenarios are marked as expected failures on Morphic.
-- **Produces.** PR 0.7 (2–3 PRs).
-- **Done when.** These scenarios run green on today's Calypso in CI (except the expected failures).
-- **Effort.** 3–4 days.
+Closed on 2026-12-02, after talking with the Pharo maintainers: the Morphic driver is thrown away with the Morphic Calypso, so it is not worth more tests (D-04, T-06).
+
+- **Done.** `ClySpMorphicBrowserDriver`, and the SEL, HIS and TAB scenarios green on today's Calypso in CI (54 tests, two expected failures). They stay as they are, frozen.
+- **Not done, and replaced.** The Morphic tests for the areas R-02/R-03 touch (pane selection and decorations): each refactoring gets tests on the Calypso code it changes, in Calypso's test packages (T-11). The DEC and FLT scenarios run on the Spec driver only.
 
 ### C3. Command placement parity check
 
 - **Why.** 397 command entries cannot be checked by hand, but the Spec browser must offer each one where Morphic does.
-- **What.** A test design (implemented when the first Spec pane exists): for fixture contexts, compare per interaction the entries `ClyCommandRegistry` answers with what the UI under test shows (menu tree, toolbar, keys, table icons, tab actions, drop targets). Written now against the Morphic renderers so it is already proven.
-- **Produces.** Part of PR 0.4 or 0.7.
-- **Done when.** The check passes on the Morphic browser.
-- **Effort.** 1 day.
+- **What.** For fixture contexts, compare per interaction the entries `ClyCommandRegistry` answers with what the UI under test shows (menu tree, toolbar, keys, table icons, tab actions, drop targets).
+  - Now: a one-time, throw-away comparison of the registry with the Morphic browser, to check the reference itself (decided 2026-12-02). It is dev tooling: not kept in CI, not part of the Morphic driver. Each mismatch is recorded as a known bug (B-10, B-11) or as something the registry lacks.
+  - Later, when the first Spec pane exists: the test, on the Spec browser only, with the registry as reference.
+- **Produces.** The comparison's result in `docs/c3-command-placement.md`; the test comes with the first Spec pane.
+- **Done when.** The comparison is run and its mismatches are recorded and explained.
+- **Effort.** Less than 1 day.
 
 ---
 
@@ -140,14 +141,21 @@ Throw-away code on branches that are never merged. Each ends with a note in `doc
 
 ## Stage E — Fix upstream first
 
-### E1. Calypso bug fixes (first Pharo PRs)
+### E1. Bug fixes in shared code (first Pharo PRs)
 
-- **Why.** The four bugs found (B-01..B-05) are small, real, and fixing them first teaches us the Pharo contribution path (issue, PR, CI, review, merge timing) on low-risk changes, before the larger refactorings.
-- **What.** One Pharo issue + PR per bug, each with a test: B-04 (`canBeExecuted` on empty selection, a one-line guard and a test), B-02 (route `spawnQueryBrowserOn:` users to `StMethodBrowser`, or decide per D-08), B-01 (status bar rebuilt instead of appended on update).
-- **Produces.** Up to four Pharo PRs, listed in `docs/upstream.md`.
+- **Why.** The Morphic browser is not worth fixing, but some bugs are in code the Spec browser reuses: the Spec browser needs them fixed. They are small and independent, and fixing them first teaches us the Pharo contribution path (issue, PR, CI, review, merge timing) on low-risk changes, before the larger refactorings. Starting early also gives the PRs time to be merged before the Spec browser needs them (decided 2026-12-02).
+- **What.** One Pharo issue + PR per bug, each with a test in the Calypso test package of the changed code (T-11):
+  - B-04: `ClyBrowseCoveringTestCaseCommand>>canBeExecuted` on an empty selection.
+  - B-05: `ClyFindClassCommand` lists only the classes of the selected packages.
+  - B-08: running a parameterised test method runs its whole matrix.
+  - B-09: inverting the hierarchy twice restores the order (cause still to find).
+  - B-10, B-11: the shared ⌘T and ⌘H keys (the keys to choose with you).
+  - B-02 in the Scopes tool (NewTools): `ScopesPresenter>>referencesToSelectedClass` and `ScopeAbstractPresenter>>showReferencesToClass:` stop sending `spawnQueryBrowserOn:` (where their results go: to check in the code).
+  - Not here: B-01, B-06, B-12 and B-02 in the editor, which are in the Morphic UI only and disappear with it.
+- **Produces.** Seven Pharo PRs, listed in `docs/upstream.md`.
 - **Done when.** The PRs are open and reviewed (merging may take longer; it does not block coding).
 - **Effort.** 0.5–1.5 days each.
-- **You.** Review and open them.
+- **You.** Review each change (it touches Calypso or NewTools) and open them.
 
 ### E2. Spec issues for the confirmed gaps
 
@@ -167,7 +175,7 @@ Coding of Phase 2 (Spec tools inside the Morphic browser) starts when all of the
 - [ ] The image is reproducible from the recipe; CI runs (B1, B2).
 - [ ] Testing plan agreed (T-01..T-09); driver spike done and manual-check list known (B3).
 - [x] The catalogue is regenerated by code and guarded by a test (B4).
-- [ ] Feature sheets reviewed for every area, M-tier scenarios agreed (C1); progress board generated (C1); SEL/HIS/TAB scenarios green on Morphic (C2).
+- [ ] Feature sheets reviewed for every area, M-tier scenarios agreed (C1); progress board generated (C1); SEL/HIS/TAB scenarios green on Morphic (C2); command registry compared with the Morphic browser (C3).
 - [ ] Spikes S-1..S-4 done, D-02 decided (D1); architecture, browser protocol, R-02, R-03 notes approved (D2).
 - [ ] Bug PRs open (E1); Spec issues open (E2).
 
