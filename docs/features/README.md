@@ -247,7 +247,6 @@ In Pharo 15 the user-visible query browser is **`StMethodBrowser`** (NewTools, S
 | ENT-02 | "Browse" from everywhere opens Calypso | code | M |
 | ENT-03 | Senders/implementors from everywhere → `StMethodBrowser` (not Calypso) | click | — |
 | ENT-04 | Iceberg integration: browse repo/commit/package, commit (⌘S), method commit history | code | M |
-| ENT-05 | Hera integration commands (external) | code | X |
 
 ## 16. Settings (SET)
 
@@ -304,9 +303,9 @@ Decided with you on 2026-11-23 and 2026-11-24 (D-06). A dropped feature can come
 | FLT | 5 | 2 |
 | QRY | 3 | 3 |
 | UPD | 5 | 3 |
-| ENT | 5 | 2 |
+| ENT | 4 | 2 |
 | SET | 5 | 0 |
-| **Total** | **143** | **93** |
+| **Total** | **142** | **93** |
 
 ## Existing tests (baseline, 2026-11-16)
 
