@@ -13,7 +13,7 @@ Status: **planning**. No code yet.
 - [Walkthrough](docs/features/walkthrough.md): the real browser, screen by screen, with hidden behaviours and bugs found
 - [How Calypso works](docs/calypso-architecture.md)
 - [Before coding](docs/before-coding.md): the detailed preparation plan
-- [Command catalogue](docs/features/command-catalogue.md): the 397 command, tab and decorator declarations (generated)
+- [Command catalogue](docs/features/command-catalogue.md): the 398 command, tab and decorator declarations (generated)
 - [Spec gaps](docs/spec-gaps.md): what Spec needs, spikes, upstream candidates
 - [Pain points](docs/pain-points.md): what is hard in Calypso today, and the Calypso refactorings needed
 - [Testing plan](docs/testing-plan.md): TDD, the five test layers, manual checks, validation workflow

@@ -19,7 +19,7 @@ Calypso is the tool every Pharo developer uses all day, and this code goes to th
 | 1 | **Existing Calypso suites** (about 800 tests, 159 of them UI tests, all green on 2026-11-16), and the tests we add to them | Today's browser and model; each Calypso change we make (T-11) | Every Calypso PR to Pharo, and our CI |
 | 2 | **Unit tests** | Each new class: model objects from the refactorings, presenters, helpers | CI, every PR |
 | 3 | **Acceptance tests** | What the user sees and does, one or more tests per feature of the [inventory](features/README.md) | CI, every PR |
-| 4 | **Command placement parity** (generated) | The 397 command entries appear in the same places in Spec as in Morphic | CI, every PR |
+| 4 | **Command placement parity** (generated) | The 398 command entries appear in the same places in Spec as in Morphic | CI, every PR |
 | 5 | **Manual checks by you** | What automated tests cannot reach reliably: real key presses, drag and drop, look and feel | Each PR, before commit |
 
 ### 1. Existing Calypso suites
@@ -92,7 +92,7 @@ Both menus are built by a data source's `menuColumn:row:`, so the two drivers ca
 
 ### 4. Command placement parity (generated)
 
-397 command entries cannot be tested by hand, and their behaviour is already covered by Calypso's tests and is UI-independent. What we check is their **placement**:
+398 command entries cannot be tested by hand, and their behaviour is already covered by Calypso's tests and is UI-independent. What we check is their **placement**:
 
 - For a set of fixture contexts (a package, a class, a class side, a protocol, a method, several methods…), the test asks `ClyCommandRegistry` what each interaction should offer (context menu tree, toolbar, shortcuts, table icons, tab actions, double click, drop targets), and compares it with what the browser under test offers.
 - The reference (what `ClyCommandRegistry` answers) is checked once against the Morphic browser, by a throw-away comparison that is not kept as a test; the mismatches are recorded in the C3 notes. The test itself is written for the Spec browser only, when its first pane exists.

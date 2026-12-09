@@ -3,7 +3,7 @@
 This is the reference list of what the Calypso system browser does, so that the Spec version keeps all of it. Every feature has a stable ID. Acceptance tests (see the [testing plan](../testing-plan.md)), PRs and issues refer to these IDs, and a feature is only "done" in the Spec browser when its acceptance scenario passes there.
 
 - **Sources:** the live image (Pharo 15.0 build 126, sha `0aaea4b`), inspected on 2026-11-16 through the Pharo MCP. Two passes:
-  1. reading the code: class comments, the 397 command declarations (`<calypsoCommands>`), settings, tests, and the Pharo guide `doc/Calypso/Commands.md`;
+  1. reading the code: class comments, the 398 command declarations (`<calypsoCommands>`), settings, tests, and the Pharo guide `doc/Calypso/Commands.md`;
   2. **using the browser**: driving the real Morphic UI with mouse events and screenshots. See the [walkthrough](walkthrough.md), with 22 screenshots.
 - **Companion files:** [walkthrough.md](walkthrough.md) (what each screen shows, bugs found), [command-catalogue.md](command-catalogue.md) (all command, tab and decorator declarations, generated).
 
@@ -55,7 +55,7 @@ In Pharo 15, **Senders / Implementors / References open `StMethodBrowser`** (New
 | PKG-02 | Tags as children of a package | Children: "Uncategorized" (blue, virtual, only when tags exist and some classes have none), the tags, "Extensions" (blue, virtual, only when the package extends classes). Selecting a tag filters the classes. | `Package -> #prepareClassGroupQueryFrom:in:` | click | M |
 | PKG-03 | Projects mode | Baselines (108 here) with a project icon; project → packages → tags. **The package selection is lost** in projects mode and **restored** when going back to All Packages. | `ClySwitchToProjectsCommand`, `ClyProjectTableIndentationDecorator` | click | P |
 | PKG-04 | Regex filter, remembered across browsers | Applied after a short typing delay; keeps the selection. The text is stored in the class variable `DefaultPackageFilter` on each change and **new browsers start with it**. | `enableFilterUsing: ClyRegexPattern new`, `updateDefaultPackageFilter` | click | M |
-| PKG-05 | Package commands | New package (⌘K,P), rename (⌘R), remove (⌘X), duplicate (⌘C), new tag, commit (⌘S), browse critiques, browse dependencies, run tests (⌘T and icon), Scopes, Extras (promote/demote tag, file out, recompile, inspect). | catalogue: `Package`, `ClyFullBrowserPackageContext` | click (menu) | M |
+| PKG-05 | Package commands | New package (⌘K,P), rename (⌘R), remove (⌘X), duplicate (⌘C), new tag, commit (⌘S), browse critiques, browse dependencies, browse dependants, run tests (⌘T and icon), Scopes, Extras (promote/demote tag, file out, recompile, inspect). | catalogue: `Package`, `ClyFullBrowserPackageContext` | click (menu) | M |
 | PKG-06 | Tag commands | Browse, Rename, New tag, Remove, Extras ▸. | `ClyRenamePackageTagCommand`, `ClyRemoveClassGroupCommand` | click (menu) | P |
 | PKG-07 | Drop classes on a package or tag | Hover a collapsed node during a drag to expand it after a delay (SET-04). | `ClyMoveClassToGroupCommand`, `isReadyToExpandForDrop:` | hand | P |
 | PKG-08 | Drop methods or protocols on a package (make extension) | `SycMoveMethodsToPackageCommand`, `ClyMoveMethodGroupsToPackageCommand`. | catalogue | hand | P |
@@ -173,7 +173,7 @@ In Pharo 15, **Senders / Implementors / References open `StMethodBrowser`** (New
 
 ## 10. Commands and interactions (CMD)
 
-The 397 entries are in [command-catalogue.md](command-catalogue.md). Command *behaviour* is UI-independent; what the Spec browser must keep is every *interaction*.
+The 398 entries are in [command-catalogue.md](command-catalogue.md). Command *behaviour* is UI-independent; what the Spec browser must keep is every *interaction*.
 
 | ID | Feature | Hidden behaviour / notes | Implementation | Seen | Tier |
 |---|---|---|---|---|---|

@@ -99,7 +99,7 @@ Closed on 2026-12-02, after talking with the Pharo maintainers: the Morphic driv
 
 ### C3. Command placement parity check
 
-- **Why.** 397 command entries cannot be checked by hand, but the Spec browser must offer each one where Morphic does.
+- **Why.** 398 command entries cannot be checked by hand, but the Spec browser must offer each one where Morphic does.
 - **What.** For fixture contexts, compare per interaction the entries `ClyCommandRegistry` answers with what the UI under test shows (menu tree, toolbar, keys, table icons, tab actions, drop targets).
   - Now: a one-time, throw-away comparison of the registry with the Morphic browser, to check the reference itself (decided 2026-12-02). It is dev tooling: not kept in CI, not part of the Morphic driver. Each mismatch is recorded as a known bug (B-10, B-11) or as something the registry lacks.
   - Later, when the first Spec pane exists: the test, on the Spec browser only, with the registry as reference.

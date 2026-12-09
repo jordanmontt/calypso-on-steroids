@@ -59,7 +59,7 @@ The first pane: the packages of the image (or the projects), with their tags as 
 
 ## PKG-05: Package commands (M)
 
-**Behaviour.** The package menu and shortcuts: new package (⌘K,P), rename (⌘R), remove (⌘X), duplicate (⌘C), new tag, commit (⌘S), browse critiques and dependencies, run tests (⌘T and the test icon), Scopes ▸, Extras ▸ (file out, recompile, inspect…).
+**Behaviour.** The package menu and shortcuts: new package (⌘K,P), rename (⌘R), remove (⌘X), duplicate (⌘C), new tag, commit (⌘S), browse critiques, dependencies and dependants (the packages that depend on it, added to Pharo on 2026-12-08), run tests (⌘T and the test icon), Scopes ▸, Extras ▸ (file out, recompile, inspect…).
 
 **Code.** Catalogue sections `Package`, `ClyFullBrowserPackageContext`, `ClyFullBrowserProjectContext`.
 

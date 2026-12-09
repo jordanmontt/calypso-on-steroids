@@ -10,7 +10,7 @@ Related documents:
 |---|---|
 | [features/README.md](features/README.md) | The feature inventory (142 features, IDs used everywhere, 93 checked by clicking) |
 | [features/walkthrough.md](features/walkthrough.md) | Guided tour of the real browser with screenshots, hidden behaviours and bugs found |
-| [features/command-catalogue.md](features/command-catalogue.md) | All 397 command/tab/decorator declarations, generated |
+| [features/command-catalogue.md](features/command-catalogue.md) | All 398 command/tab/decorator declarations, generated |
 | [calypso-architecture.md](calypso-architecture.md) | How Calypso works: layers, model, the life of a click, commands, tools, updates |
 | [before-coding.md](before-coding.md) | The detailed preparation plan (Phases 0 and 1) and the ready-to-code gate |
 | [spec-gaps.md](spec-gaps.md) | What Spec lacks, spikes, upstream PR candidates |
