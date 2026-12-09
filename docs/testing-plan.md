@@ -97,7 +97,7 @@ Both menus are built by a data source's `menuColumn:row:`, so the two drivers ca
 - For a set of fixture contexts (a package, a class, a class side, a protocol, a method, several methods…), the test asks `ClyCommandRegistry` what each interaction should offer (context menu tree, toolbar, shortcuts, table icons, tab actions, double click, drop targets), and compares it with what the browser under test offers.
 - The reference (what `ClyCommandRegistry` answers) is checked once against the Morphic browser, by a throw-away comparison that is not kept as a test; the mismatches are recorded in the C3 notes. The test itself is written for the Spec browser only, when its first pane exists.
 - Each kind of interaction also gets one hand-written acceptance test (open a menu and run an item, run a shortcut, click a table icon, double-click, drop, tab action), plus one per shared shortcut (CMD-02, pain point P-11).
-- A weekly CI job, apart from the build, reports when Calypso adds or removes a command (the catalogue no longer matches the latest Pharo 15), so a new command never silently goes missing from the Spec UI.
+- The build fails when Calypso adds or removes a command (the catalogue no longer matches the latest Pharo 15), so a new command never silently goes missing from the Spec UI. A weekly CI job runs the same check, for the weeks without a push. The fix is to update the docs (decided with you on 2026-12-08).
 
 ### 5. Manual checks by you
 

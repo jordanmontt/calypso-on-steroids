@@ -75,7 +75,7 @@ Detailed step by step in **[before-coding.md](before-coding.md)** (why, what, ou
 | Stage | Steps | Main outputs |
 |---|---|---|
 | A — Agree | A1 review and commit the docs (PR 0.1) and run 8 manual keyboard/drag checks; A2 decisions; A3 working process | Agreed docs, decisions, working process, `upstream.md` (done) |
-| B — Infrastructure | B1 baseline + rebuild recipe (PR 0.2); B2 CI; B3 driver spike S-5 (PR 0.3); B4 inventory tooling and progress board (PR 0.4) | Reproducible image, CI, drivers proven, catalogue checked weekly |
+| B — Infrastructure | B1 baseline + rebuild recipe (PR 0.2); B2 CI; B3 driver spike S-5 (PR 0.3); B4 inventory tooling and progress board (PR 0.4) | Reproducible image, CI, drivers proven, catalogue checked in the build and weekly |
 | C — Specify | C1 feature sheets per area, with scenarios (PRs 0.6a–h); C2 Morphic driver + first scenarios (PR 0.7, closed with SEL/HIS/TAB); C3 command placement: the registry compared once with the Morphic browser | Reviewed scenarios, a frozen safety net on today's browser |
 | D — Unknowns | D1 spikes S-1..S-4; D2 design notes: architecture, browser protocol, R-01..R-05, query browser | Spike notes, approved designs, D-08 decided |
 | E — Upstream first | E1 PRs for the bugs in shared code (B-04, B-05, B-08) and the Scopes tool (B-02), done; E2 Spec issues for the confirmed gaps (fixed iteratively, when a step needs them) | Bug PRs and Spec issues open |

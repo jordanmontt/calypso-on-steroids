@@ -1,7 +1,8 @@
 name: Command catalogue
 
-# Weekly, apart from the build: tells when the commands of Calypso changed in the latest Pharo 15
-# since docs/features/command-catalogue.md was generated. A red run lists the changed lines.
+# Weekly: tells when the commands of Calypso changed in the latest Pharo 15 since
+# docs/features/command-catalogue.md was generated, also in weeks without a push.
+# The build runs the same check. A red run lists the changed lines.
 on:
   schedule:
     - cron: '0 6 * * 1'
