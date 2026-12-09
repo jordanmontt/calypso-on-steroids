@@ -21,7 +21,7 @@ flowchart TD
   A1 --> D1[D1 Spikes S-1..S-4]
   D1 --> D2[D2 Design notes: architecture, browser protocol, R-01..R-05]
   D1 --> E2[E2 Spec issues for confirmed gaps]
-  A1 --> E1[E1 Fixes in shared code: six bugs, Scopes tool]
+  A1 --> E1[E1 Fixes in shared code, done]
   C2 --> G{Ready-to-code gate}
   C3 --> G
   D2 --> G
@@ -141,21 +141,14 @@ Throw-away code on branches that are never merged. Each ends with a note in `doc
 
 ## Stage E — Fix upstream first
 
-### E1. Bug fixes in shared code (first Pharo PRs)
+### E1. Bug fixes in shared code (first Pharo PRs) — done
 
-- **Why.** The Morphic browser is not worth fixing, but some bugs are in code the Spec browser reuses: the Spec browser needs them fixed. They are small and independent, and fixing them first teaches us the Pharo contribution path (issue, PR, CI, review, merge timing) on low-risk changes, before the larger refactorings. Starting early also gives the PRs time to be merged before the Spec browser needs them (decided 2026-12-02).
-- **What.** One Pharo issue + PR per bug, each with a test in the Calypso test package of the changed code (T-11):
-  - B-04: `ClyBrowseCoveringTestCaseCommand>>canBeExecuted` on an empty selection.
-  - B-05: `ClyFindClassCommand` lists only the classes of the selected packages.
-  - B-08: running a parameterised test method runs its whole matrix.
-  - B-09: inverting the hierarchy twice restores the order (cause still to find).
-  - B-10, B-11: the shared ⌘T and ⌘H keys (the keys to choose with you).
-  - B-02 in the Scopes tool (NewTools): `ScopesPresenter>>referencesToSelectedClass` and `ScopeAbstractPresenter>>showReferencesToClass:` stop sending `spawnQueryBrowserOn:` (where their results go: to check in the code).
-  - Not here: B-01, B-06, B-12 and B-02 in the editor, which are in the Morphic UI only and disappear with it.
-- **Produces.** Seven Pharo PRs, listed in `docs/upstream.md`.
-- **Done when.** The PRs are open and reviewed (merging may take longer; it does not block coding).
-- **Effort.** 0.5–1.5 days each.
-- **You.** Review each change (it touches Calypso or NewTools) and open them.
+Finished on 2026-12-08; the PRs and issues are in [upstream.md](upstream.md). Merging the last ones does not block coding.
+
+- B-04, B-05, B-08, and B-02 in the Scopes tool: one PR each, plus a small one in NewTools for B-08.
+- B-09: not fixed, its feature is dropped (MGP-11, D-06).
+- B-10, B-11: an issue instead of a PR, because the maintainers must agree on the keys first.
+- Not here: B-01, B-06, B-12 and B-02 in the editor, which are in the Morphic UI only and disappear with it.
 
 ### E2. Spec issues for the confirmed gaps
 

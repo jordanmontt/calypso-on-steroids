@@ -31,8 +31,8 @@ How the user reaches what the browser can do: context menus, shortcuts, the tool
 - `CMD-01.a` Given a method selected, when I open its context menu, then it shows "Senders" with the keys ⌘N.
 - `CMD-01.b` Given a method selected, when I open its context menu, then the Refactorings sub-menu holds "Pull up" and shows the keys ⌘T.
 - `CMD-01.c` Given a class that is not a test selected, when I open its context menu, then it has no "Run tests".
-- `CMD-01.d` Given a class with methods selected and no method selected, when I right click the empty area below the last method, then no menu opens (B-04: fails on Morphic today, a debugger opens).
-- `CMD-01.e` Given a class selected and no method group selected, when I right click the empty area below the last group, then no menu opens (B-04: fails on Morphic today, a debugger opens).
+- `CMD-01.d` Given a class with methods selected and no method selected, when I right click the empty area below the last method, then no menu opens (B-04: a debugger opened; since the fix, Calypso opens a menu).
+- `CMD-01.e` Given a class selected and no method group selected, when I right click the empty area below the last group, then no menu opens (B-04: the same).
 
 The complete menu of each context is compared by C3.
 
@@ -58,7 +58,7 @@ The complete menu of each context is compared by C3.
 
 **Scenarios.**
 - `CMD-02.a` Given a method selected, when I type ⌘N, then its senders are shown.
-- `CMD-02.b` Given method `m` of class A, and test class ATest with `testM`, when I select `m` and type ⌘H then ⌘J, then `ATest>>testM` is shown (`ClyJumpToTestMethodCommand`, which creates the test method when it is missing). Today ⌘H runs Hierarchical implementors at once (bug B-11): an expected failure on Morphic.
+- `CMD-02.b` Given method `m` of class A, and test class ATest with `testM`, when I select `m` and type ⌘H then ⌘J, then `ATest>>testM` is shown (`ClyJumpToTestMethodCommand`, which creates the test method when it is missing). Today ⌘H runs Hierarchical implementors at once (bug B-11, waiting for the maintainers).
 - `CMD-02.c` Given a class selected, when I type ⌘T, then the class refactorings menu opens.
 - `CMD-02.d` Given a method selected, when I type ⌘H, then its hierarchical implementors are shown (with `CMD-02.b`, it pins that both keys work).
 
@@ -66,7 +66,7 @@ The complete menu of each context is compared by C3.
 
 **Notes.**
 - K-4: shared keys are little known; making them discoverable is for later.
-- B-11 (⌘H,⌘J unreachable): ⌘H alone is the shortcut of Hierarchical implementors (`ClyShowMethodInheritanceCommand`), declared in a method that sorts before the SUnit one, and a whole shortcut runs at once (third rule above), so the chord never gets its second key, although the menu shows it. The Spec browser must give the two commands keys that do not collide.
+- B-11 (⌘H,⌘J unreachable): ⌘H alone is the shortcut of Hierarchical implementors (`ClyShowMethodInheritanceCommand`), declared in a method that sorts before the SUnit one, and a whole shortcut runs at once (third rule above), so the chord never gets its second key, although the menu shows it. The keys are discussed with the maintainers, with those of B-10 ([upstream.md](../../upstream.md)).
 - B-10 (⌘T on a covered method opens the Debug Points menu): the four ⌘T entries of `ClyMethod` all have priority 0, and the declaration method of the debug points plugin (`calypsoSystemPluginsDebugPointsBrowserCommandsIn:`) sorts before the SUnit one, so its menu comes first. That explains what you saw on `organisation:`, but not that ⌘T runs the test on a test method: the test of `MTH-04.b` will show it.
 - The spike found that Spec dispatches keys differently: it waits as soon as the typed keys begin a longer bound sequence, which broke ⌘M (⌘M,⌘C is declared for classes) and ⌘T (⌘T,⌘O for methods); and Spec lists have their own ⌘T (show the context menu), which wins over Calypso's.
 

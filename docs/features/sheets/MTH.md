@@ -56,7 +56,7 @@ The sort within one class and the protocol filter are also checked by `SEL-05.b`
 
 **Scenarios.**
 - `MTH-04.a` Given method `m` not a test, covered by a passing test of its test class, when I click the circle of `m`, then that test runs and the circle turns green.
-- `MTH-04.b` Given method `m` not a test, covered by a test, when I press ⌘T on it, then that test runs. Today the Debug Points menu opens instead (bug B-10, fixed in Calypso in E1).
+- `MTH-04.b` Given method `m` not a test, covered by a test, when I press ⌘T on it, then that test runs. Today the Debug Points menu opens instead (bug B-10, waiting for the maintainers).
 
 **Manual check.** ⌘T, ⌘D and ⇧⌘D on a test method (T-09). Tried 2026-11-30 on a method that is not a test but has a circle (`IceGitHubOpenOnGithubAction>>organisation:`): ⌘T opens the Debug Points menu (Break on, Configure Breakpoint, Watch) instead of running the covering tests (bug B-10); ⌘D does nothing, as expected for a method that is not a test. On a test method (checked 2026-11-30): ⌘T runs it, ⌘D debugs it, ⇧⌘D debugs its `setUp` and then the test.
 

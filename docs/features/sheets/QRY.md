@@ -38,7 +38,7 @@ The other commands are the same call with another selector; C3 covers them with 
 **Code.**
 - `ClyTextEditor>>classNamesContainingIt` and `classCommentsContainingIt` build a `ClyAllClassesQuery` filtered by the selected text and send `spawnQueryBrowserOn:` to the browser.
 - `ClyBrowserMorph>>spawnQueryBrowserOn:withState:` sends `spawnBrowser: (Smalltalk tools toolNamed: #messageList)`, and `spawnBrowser:withState:` sends `on:systemScope:` to it: that is the crash. Before that, a query with no result in the whole image only signals "There are no …".
-- The same method is also sent by the Scopes tool (`ScopesPresenter>>referencesToSelectedClass`, `ScopeAbstractPresenter>>showReferencesToClass:`, NewTools), which crashes the same way. Two other callers are no longer reachable from the UI: `ClyBrowserMorph>>confirmEmptySystemQuery:` (its only sender, `confirmUnusedVariablesInDefiningClass:`, has no sender left; removing a variable goes through the refactoring engine) and `browseImplementorsOf:inNameResolver:` (sent only by tests).
+- The Scopes tool (NewTools) sent the same method and crashed the same way; it is fixed upstream. Two other callers are no longer reachable from the UI: `ClyBrowserMorph>>confirmEmptySystemQuery:` (its only sender, `confirmUnusedVariablesInDefiningClass:`, has no sender left; removing a variable goes through the refactoring engine) and `browseImplementorsOf:inNameResolver:` (sent only by tests).
 
 **Edge cases.** No class matches (a notification, no window); an empty selection (`lineSelectAndEmptyCheck:` selects the line first); the class side and traits in the result.
 
@@ -50,7 +50,7 @@ The other commands are the same call with another selector; C3 covers them with 
 
 **Manual check.** Both searches in the Spec browser. In Calypso, confirmed by you on 2026-12-01: "class names containing it" opens the debugger.
 
-**Notes.** The old `spawnQueryBrowserOn:` is not part of the Spec browser, and Calypso's editor is not fixed. The Scopes tool's two callers are fixed upstream in E1, with their own test in the Pharo pull request. Where the class results go is the open question for the Spec browser: `StMethodBrowser` cannot list classes. Options to weigh then: the Spec browser's own class filter (FLT), the Spotter, or a small class-result window.
+**Notes.** The old `spawnQueryBrowserOn:` is not part of the Spec browser, and Calypso's editor is not fixed. Where the class results go is the open question for the Spec browser: `StMethodBrowser` cannot list classes. Options to weigh then: the Spec browser's own class filter (FLT), the Spotter, or a small class-result window.
 
 ## QRY-03: Calypso's own query browser (decision D-08)
 

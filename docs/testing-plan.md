@@ -82,8 +82,9 @@ Both menus are built by a data source's `menuColumn:row:`, so the two drivers ca
 
 **Scenarios first, as text.** **T-08.** Before tests are written for an area, the scenarios are listed in plain English (in the [feature sheet](features/sheets/README.md) of the area, e.g. "Given a class with a selected method, when I select a subclass, then the same method is selected"). You review them: is this the behaviour we want to keep? Each scenario then becomes a test, written first (red) in the PR that implements it.
 
-**Known bugs.** The bugs found (B-01..B-12) are not fixed in the Morphic browser. Each is a requirement of the Spec browser, with a test describing the *correct* behaviour, run on the Spec driver. No new expected failures are written on Morphic: they go stale.
-- A bug whose cause is in code the Spec browser reuses (commands, queries, the hierarchy) is fixed in that code, as an early Pharo PR (E1), with a test in Calypso's test package (T-11): B-04, B-05, B-08, B-09, B-10, B-11.
+**Known bugs.** The bugs found (B-01..B-12) are not fixed in the Morphic browser. Each, except B-09, is a requirement of the Spec browser, with a test describing the *correct* behaviour, run on the Spec driver. No new expected failures are written on Morphic: they go stale.
+- A bug whose cause is in code the Spec browser reuses (commands, queries, the hierarchy) is fixed in that code, as an early Pharo PR (E1), with a test in Calypso's test package (T-11): B-04, B-05, B-08. B-10 and B-11 wait for the maintainers ([upstream.md](upstream.md)).
+- B-09 is not fixed: its feature is dropped (MGP-11).
 - A bug whose cause is in the Morphic UI only disappears with it: B-01, B-06, B-12, and B-02 in the editor's searches.
 - B-02 also crashes the Scopes tool (NewTools), which the Spec browser does not replace: fixed in NewTools, in E1.
 

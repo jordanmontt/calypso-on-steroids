@@ -58,11 +58,11 @@ The scenarios below use fixture classes built by the tests (`factory newClass` a
 **Scenarios.**
 - `DEC-02.a` Given a test class never run, then its test methods show the gray icon.
 - `DEC-02.b` Given then, when I click the icon of a passing test, then it turns green.
-- `DEC-02.c` Given a parameterised test class, when I click its icon, then every case of its matrix runs. Today it does not (bug B-08, fixed in Calypso in E1).
+- `DEC-02.c` Given a method of a parameterised test class, when I click its icon, then every case of its matrix runs. Today only the first one does (bug B-08, fix open upstream).
 
 **Manual check.** That the circle reacts to a click (look and click). Checked 2026-11-30. Covered by the command parity check for which rows have it (C3).
 
-**Notes.** These are commands, so the command placement parity check (C3) compares where they appear; the scenarios here pin the result icon. Running a parameterised test class does not run its whole matrix (bug B-08, found by you on 2026-11-30); the Spec browser must run it.
+**Notes.** These are commands, so the command placement parity check (C3) compares where they appear; the scenarios here pin the result icon.
 
 ## DEC-03: Package and project rows (M)
 

@@ -78,7 +78,7 @@ Detailed step by step in **[before-coding.md](before-coding.md)** (why, what, ou
 | B — Infrastructure | B1 baseline + rebuild recipe (PR 0.2); B2 CI; B3 driver spike S-5 (PR 0.3); B4 inventory tooling and progress board (PR 0.4) | Reproducible image, CI, drivers proven, catalogue checked weekly |
 | C — Specify | C1 feature sheets per area, with scenarios (PRs 0.6a–h); C2 Morphic driver + first scenarios (PR 0.7, closed with SEL/HIS/TAB); C3 command placement: the registry compared once with the Morphic browser | Reviewed scenarios, a frozen safety net on today's browser |
 | D — Unknowns | D1 spikes S-1..S-4; D2 design notes: architecture, browser protocol, R-01..R-05, query browser | Spike notes, approved designs, D-08 decided |
-| E — Upstream first | E1 Pharo PRs for the bugs in shared code (B-04, B-05, B-08..B-11) and the Scopes tool (B-02); E2 Spec issues for the confirmed gaps (fixed iteratively, when a step needs them) | Bug PRs and Spec issues open |
+| E — Upstream first | E1 PRs for the bugs in shared code (B-04, B-05, B-08) and the Scopes tool (B-02), done; E2 Spec issues for the confirmed gaps (fixed iteratively, when a step needs them) | Bug PRs and Spec issues open |
 
 Estimated 6–7 weeks for one developer, less in parallel.
 
@@ -141,6 +141,10 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity. The
 - The docs are not shipped. A short archive is kept (the key decisions, the upstream PRs, the refactorings and why), and the rest of `docs/` is retired.
 - Spec browser becomes the default; the Morphic UI is deprecated for one release, then removed together with the bridge package and `Commander-Calypso-Compatibility`.
 
+### Phase 7 — Remove the code of the dropped features
+
+Decided on 2026-12-03. The Calypso code of a dropped feature stays until the Spec browser is complete and tested, because the maintainers may ask for the feature back. Then small PRs to Pharo remove what is left, listed in the column "Calypso code to remove" of [Dropped features](features/README.md#dropped-features).
+
 ## Milestones (what you can test)
 
 | Milestone | After | You get |
@@ -161,7 +165,7 @@ Opened from its own menu entry "System Browser (Spec preview)" until parity. The
 | D-03 | Where acceptance tests live once in Pharo | **Decided (2026-11-19):** they are plain SUnit, so they move into Pharo with the code |
 | D-04 | Write the Morphic driver to pin behaviour before refactoring Calypso | **Decided (2026-11-19):** yes, limited to SEL, HIS, TAB and the areas R-0x touch. **Revised (2026-12-02),** after talking with the Pharo maintainers: the Morphic driver is thrown away with the Morphic Calypso, so it stays as it is (SEL, HIS, TAB, frozen) and the effort goes to the Spec driver. A change to Calypso's code gets tests on that code only, in Calypso's test packages (T-11). Always TDD. |
 | D-05 | Target Pharo version | **Decided (2026-11-19):** Pharo 15 |
-| D-06 | Features we may drop | **Decided (2026-11-23):** drop BRW-06 (window groups) and CMD-11 (legacy class annotations); **(2026-11-24)** also SEL-07 (ensure a selection, unused in the full browser) and HIS-05 (pluggable history class, no alternative exists); **(2026-12-01)** also SET-02, the setting of HIS-05; **(2026-12-02)** also BRW-11 (focus between panes, never reached). Listed in the inventory's [Dropped features](features/README.md#dropped-features) with what it takes to add them back. |
+| D-06 | Features we may drop | **Decided (2026-11-23):** drop BRW-06 (window groups) and CMD-11 (legacy class annotations); **(2026-11-24)** also SEL-07 (ensure a selection, unused in the full browser) and HIS-05 (pluggable history class, no alternative exists); **(2026-12-01)** also SET-02, the setting of HIS-05; **(2026-12-02)** also BRW-11 (focus between panes, never reached); **(2026-12-03)** also MGP-11 (invert hierarchy, with its bug B-09); **(2026-12-08)** also SET-05, the settings that do the same. The Calypso code of the dropped features stays until Phase 7. Listed in the inventory's [Dropped features](features/README.md#dropped-features) with what it takes to add them back. |
 | D-07 | MVP scope (M tier) | **Decided (2026-11-23):** as marked in the inventory, plus BRW-10, PKG-09, PKG-10, TAB-13 and ENT-04 moved to M. |
 | D-08 | `ClyQueryBrowserMorph`: port it, or retire it in favour of `StMethodBrowser` (already used for senders/implementors/references) | **Decided (2026-11-19):** retire it: route its remaining entry points to `StMethodBrowser`, port nothing |
 | D-09 | Acceptance test framework | **Decided (2026-11-19):** SUnit with a browser driver (see [testing-plan.md](testing-plan.md)) |

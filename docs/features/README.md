@@ -75,7 +75,7 @@ In Pharo 15, **Senders / Implementors / References open `StMethodBrowser`** (New
 | CLS-06 | Class row display | `systemIcon` (`C`, `Σ`…), abstract classes italic, deprecated struck out, extended classes gray, test classes show their **test result circle instead of the icon**. | decorators, `specifyClassItemNameOn:for:` | click | M |
 | CLS-07 | Class filter | Substring filter under the pane. | `enableFilter` | code | M |
 | CLS-08 | Class commands | See the captured menu (walkthrough §12): Browse, Browse test class, Class refs. (⌘N), Show trait users, rename (⌘R, two variants), Migrate references, Scopes ▸, Realize class, Abstract inst vars (⌘A,A), Generate accessors (⌘G,A), New trait / class / test class, Jump to test class (⌘G,J), Remove (⌘X), Refactorings ▸, Extras ▸. | catalogue `ClyClass`, `ClyFullBrowserClassContext` | click (menu) | M |
-| CLS-09 | Find class (⌘F) | **Spec** modal "Choose class": filter with Substring / Regexp / Exact / Match case. Today it lists every class of the image (bug B-05); the Spec browser lists only the classes of the selected package(s). | `ClyFindClassCommand` | click | M |
+| CLS-09 | Find class (⌘F) | **Spec** modal "Choose class": filter with Substring / Regexp / Exact / Match case. It lists the classes of the selected package(s) and those they extend (bug B-05, fixed upstream). | `ClyFindClassCommand` | click | M |
 | CLS-10 | Drag classes onto packages/tags | | `ClyMoveClassToGroupCommand` | hand | P |
 | CLS-11 | Double click spawns a browser on the class | First click selects, second spawns. | `ClySpawnFullBrowserCommand` | click | P |
 
@@ -87,13 +87,13 @@ In Pharo 15, **Senders / Implementors / References open `StMethodBrowser`** (New
 | MGP-02 | Virtual groups | "instance side"/"class side" (all methods, expandable), "extensions" (folder, expandable to `*Package` groups), unclassified, abstract, overridden, overrides, should be implemented, deprecated (struck out), FFI calls, flags (orange "!"), breakpoints, failed tests, expected failures, undeclared; async groups computed in background. Blue text for virtual groups. | `ClyAllMethodGroupsQuery`, `*MethodGroupProvider`s | click | M (core), P (plugins) |
 | MGP-03 | **Inherited methods: checkboxes in the list** | Expanding "instance side" lists the superclass chain, indented, each with a checkbox (the class itself ticked). Ticking a superclass adds its methods (italic, "(Superclass)" suffix) and protocols. Then the "instance side" row gains a hierarchy icon and a **second checkbox** ("show all inherited"). The visibility is kept when switching meta-level. The checkboxes are created by domain objects (`ClyFullVisibilityLevel`, `ClySuperclassVisibilityLevel`). | `ClyMethodVisibilityMorph`, `ClyInheritedMethodGroup>>decorateTableCell:of:` | click | M |
 | MGP-04 | Instance side / class side | Class side: title "Class: X class", all groups and methods **bold**, visibility kept, the previous selection on each side is restored when coming back. | `ClySwitchToClassSideCommand`, `ClyClassSideBoldTableDecorator` | click | M |
-| MGP-05 | Variables mode ("Vars") | "instance side" row, then per defining class a gray header and its variables. Selecting a variable shows the methods referencing it. The variables used by the selected method are highlighted. Order of classes: setting SET-05. | `ClySwitchToVariablesCommand`, `ClyGroupedInstanceVariablesResult` | click | M |
+| MGP-05 | Variables mode ("Vars") | "instance side" row, then per defining class a gray header and its variables. Selecting a variable shows the methods referencing it. The variables used by the selected method are highlighted. Order of classes: from the superclass down. | `ClySwitchToVariablesCommand`, `ClyGroupedInstanceVariablesResult` | click | M |
 | MGP-06 | Variable commands | Rename ⌘R, remove ⌘X, references ⌘N, writers ⌘M, inspect value ⌘I / double click, push up/down, accessors, protect, merge, move to class side, debug points (break/watch on read/write/access). | catalogue `ClyFullBrowserVariableContext` | code | P |
 | MGP-07 | Protocol commands | Browse, Show in method browser (also double click), Rename, New protocol, Convert to extension, Categorize all uncategorized, Remove empty protocols, Remove. | catalogue `ClyFullBrowserMethodGroupContext` | click (menu) | M |
 | MGP-08 | Drop methods on a protocol / extension group / all-methods group | Reclassify. | `ClyMoveMethodsToGroupCommand` | hand | P |
 | MGP-09 | Drop a protocol on a class | Moves group and methods. | `ClyMoveMethodGroupToClassCommand` | hand | P |
 | MGP-10 | "see class side" link | Protocols/methods named "see class side" get a forward-arrow **button** that switches to the class side. | `ClyClassSideLinkTableDecorator` | code | P |
-| MGP-11 | Invert hierarchy | Reverses the order of the visibility / variable class list (menu "Extras ▸ Invert hierarchy"). | `ClyInvert*Command` | code | P |
+| MGP-11 | Invert hierarchy | Reverses the order of the visibility / variable class list (menu "Extras ▸ Invert hierarchy"). | `ClyInvert*Command` | code | Dropped |
 
 ## 5. Method pane (MTH)
 
@@ -188,10 +188,6 @@ The 397 entries are in [command-catalogue.md](command-catalogue.md). Command *be
 | CMD-09 | Refactoring preview and failures | | `SycRefactoringCommand`s | code | M |
 | CMD-10 | Commands declared by other packages | `<calypsoCommands>`, `remove:`, `rebind:to:`. | `ClyCommandMap` | code | M |
 | CMD-11 | Legacy class annotations | Deprecated, removed in Pharo 16. | `Commander-Calypso-Compatibility` | code | Dropped |
-| SEL-07 | Ensure a selection after updates | Only panes that forbid deselection select an item by themselves, and every pane of the full browser allows it; only the retired query browser (D-08) used it. | Deny deselection on a pane and call `ensureSelectedItemIfNeeded` when it gets items (`ClyQueryViewMorph`). |
-| HIS-05 | Pluggable history class | `ClyNavigationHistory` has no subclass, so the setting offers a single choice. | A class-side setting naming the history class (`ClyBrowserMorph class>>settingsNavigationHistoryOn:`). |
-| SET-02 | Navigation history class (setting) | The setting of HIS-05: one class to choose from. | Comes back with HIS-05. |
-| BRW-11 | Keyboard focus between panes | Never reached in Pharo 15: the pane tables take Right and Left to expand and collapse trees, so the declared shortcuts do not run. | A key not taken by the tables, bound to the next and previous pane; `ClyBrowserMorph>>switchFocusToNextPane` shows the order (panes, then the selected tab). |
 
 ## 11. Table decorations (DEC)
 
@@ -228,7 +224,7 @@ In Pharo 15 the user-visible query browser is **`StMethodBrowser`** (NewTools, S
 | ID | Feature | Notes | Seen | Tier |
 |---|---|---|---|---|
 | QRY-01 | Senders / implementors / references from the browser open `StMethodBrowser` | Tabbed result window, scope drop-down, toolbar, columns Location / Selector / Package. **Not part of Calypso.** | click | — (exists) |
-| QRY-02 | Code search for classes: "class names / class comments containing it" in the editor | **Broken**: bug B-02 (also hits the Scopes tool, fixed in E1). Where the Spec browser shows the classes is to decide when it is built. | click | M (fix) |
+| QRY-02 | Code search for classes: "class names / class comments containing it" in the editor | **Broken**: bug B-02 (the Scopes tool is fixed upstream). Where the Spec browser shows the classes is to decide when it is built. | click | M (fix) |
 | QRY-03 | `ClyQueryBrowserMorph`, opened only from code (`ClyOldMessageBrowserAdapter` and `browseBreakpoints` have no sender) | List + editor side by side, scope drop-down, Flat/Hier., Run all (n), all occurrences of the searched selector highlighted. | click | decision D-08 |
 
 ## 14. Live update (UPD)
@@ -258,35 +254,42 @@ In Pharo 15 the user-visible query browser is **`StMethodBrowser`** (NewTools, S
 | SET-02 | Navigation history class | `ClyBrowserMorph class>>settingsNavigationHistoryOn:` | Dropped |
 | SET-03 | Show line numbers for all browsers (default of each editor) | `ClyTextLineNumbersSwitchMorph class>>settingsOn:` | P |
 | SET-04 | Drag-and-drop expansion delay | `ClyQueryViewMorph class>>settingsDragAndDropDelayOn:` | P |
-| SET-05 | Order of variables and of inherited-method classes (superclass first or not) | `ClySubclassHierarchy class>>settingsOn:` (two settings) | P |
+| SET-05 | Order of variables and of inherited-method classes (superclass first or not) | `ClySubclassHierarchy class>>settingsOn:` (two settings) | Dropped |
 
 ---
 
 ## Bugs of today's Calypso found in this inventory
 
-Details and reproduction in the [walkthrough](walkthrough.md#bugs-found-during-the-walkthrough). Each becomes an acceptance scenario that the Spec version must pass.
+Details and reproduction in the [walkthrough](walkthrough.md#bugs-found-during-the-walkthrough). Each, except B-09, becomes an acceptance scenario that the Spec version must pass. The upstream PRs and issues are in [upstream.md](../upstream.md).
 
 | Id | Bug |
 |---|---|
 | B-01 | After an edit conflict the tab loses its `*` and the status bar is duplicated; the `*` is also lost when the class of a dirty editor is removed (TAB-05.d) |
-| B-02 | `spawnQueryBrowserOn:` opens a debugger (`StMethodBrowser class` does not understand `#on:systemScope:`). Four callers reachable from the UI crash: the editor's two class searches, which the Spec browser replaces (QRY-02, they need a place other than `StMethodBrowser`), and the Scopes tool's two, fixed in E1 |
-| B-04 | Debugger on right click in the empty area of the method pane or the method-group pane (CMD-01.d, CMD-01.e). The Spec browser opens no menu there |
-| B-05 | ⌘F (Find class) in the class pane lists every class of the image, not only the classes of the selected package (found by you, K-5). **To fix in the Spec browser**: list only the classes of the selected package(s) |
+| B-02 | `spawnQueryBrowserOn:` opens a debugger (`StMethodBrowser class` does not understand `#on:systemScope:`). Four callers reachable from the UI crash: the editor's two class searches, which the Spec browser replaces (QRY-02, they need a place other than `StMethodBrowser`), and the Scopes tool's two, fixed upstream |
+| B-04 | Debugger on right click in the empty area of the method pane or the method-group pane (CMD-01.d, CMD-01.e). **Fixed upstream.** The Spec browser opens no menu there |
+| B-05 | ⌘F (Find class) in the class pane lists every class of the image, not only the classes of the selected package (found by you, K-5). **Fixed upstream** |
 | B-06 | Going back after clicking tabs by hand sometimes shows another tab than the one left, with no tab marked as selected (HIS-02.c) |
-| B-08 | Running a parameterised test class does not run its whole matrix (DEC-02.c). The Spec browser must run it |
-| B-09 | Invert hierarchy cannot be undone by inverting again (MGP-11.c) |
-| B-10 | ⌘T on a covered method that is not a test opens the Debug Points menu instead of running its tests (MTH-04.b) |
-| B-11 | ⌘H,⌘J (Jump to test method) cannot be typed: ⌘H opens the hierarchical implementors at once (CMD-02.b). The Spec browser gives the two commands keys that do not collide |
+| B-08 | Running one method of a parameterised test class runs only the first case of its matrix (DEC-02.c). **Fix open upstream** |
+| B-09 | Invert hierarchy cannot be undone by inverting again (MGP-11). **Not fixed**: the feature is dropped |
+| B-10 | ⌘T on a covered method that is not a test opens the Debug Points menu instead of running its tests (MTH-04.b). **Waiting for the maintainers** |
+| B-11 | ⌘H,⌘J (Jump to test method) cannot be typed: ⌘H opens the hierarchical implementors at once (CMD-02.b). **Waiting for the maintainers** |
 | B-12 | Browsing code from Iceberg breaks the class pane (`RGComment` does not understand `#ifEmpty:ifNotEmpty:` in the hover text of the classes, BRW-10.a) |
 
 ## Dropped features
 
-Decided with you on 2026-11-23, 2026-11-24, 2026-12-01 and 2026-12-02 (D-06). A dropped feature can come back later: its ID is kept, and this table says what it would take.
+Decided with you; the dates are in [D-06](../plan.md#decisions). A dropped feature can come back later: its ID is kept, and this table says what it would take. Its Calypso code is removed only at the end ([Phase 7](../plan.md#phase-7--remove-the-code-of-the-dropped-features)); "none" means that all of it is Morphic code, which goes away with the Morphic browser.
 
-| ID | Feature | Why dropped | To add it back |
-|---|---|---|---|
-| BRW-06 | Window groups | Only created by the retired query browser (`ClyQueryBrowserMorph>>openInWindow:`, D-08); no normal path reaches it in Pharo 15. | A Spec window that hosts several browsers as tabs; read `ClyGroupWindowMorph` and `createWindowGroupFrom:`. Needs gap G-22. |
-| CMD-11 | Legacy class annotations (Commander 1 style) | Nothing real uses it in Pharo 15 (27 `<classAnnotation>` pragmas, all in tests except one in `Commander-Activators-TextView`); the package is removed in Pharo 16. | Read the converted annotations through `ClyAnnotationConversion` (package `Commander-Calypso-Compatibility`) when building the command map. |
+| ID | Feature | Why dropped | To add it back | Calypso code to remove |
+|---|---|---|---|---|
+| BRW-06 | Window groups | Only created by the retired query browser (`ClyQueryBrowserMorph>>openInWindow:`, D-08); no normal path reaches it in Pharo 15. | A Spec window that hosts several browsers as tabs; read `ClyGroupWindowMorph` and `createWindowGroupFrom:`. Needs gap G-22. | none |
+| BRW-11 | Keyboard focus between panes | Never reached in Pharo 15: the pane tables take Right and Left to expand and collapse trees, so the declared shortcuts do not run. | A key not taken by the tables, bound to the next and previous pane; `ClyBrowserMorph>>switchFocusToNextPane` shows the order (panes, then the selected tab). | `ClySwitchFocusToNextBrowserPaneCommand`, `ClySwitchFocusToPreviousBrowserPaneCommand` and their declarations in `ClyFullBrowserContext` |
+| MGP-11 | Invert hierarchy | Works only once (bug B-09), and not worth a fix. | Fix B-09 (its cause is in the [walkthrough](walkthrough.md#bugs-found-during-the-walkthrough)), then show the two commands again. | `ClyInvertMethodVisibilityHierarchyCommand`, `ClyInvertVariableOrderCommand`; `ClyHierarchicallySortedClassesResult>>withInverseHierarchy` (only a test uses it); `ClyClassHierarchy>>inverted` if only tests still use it. Keep `inverse` and `isInverse`: the default order and the inherited traits use them |
+| SEL-07 | Ensure a selection after updates | Only panes that forbid deselection select an item by themselves, and every pane of the full browser allows it; only the retired query browser (D-08) used it. | Deny deselection on a pane and call `ensureSelectedItemIfNeeded` when it gets items (`ClyQueryViewMorph`). | none |
+| HIS-05 | Pluggable history class | `ClyNavigationHistory` has no subclass, so the setting offers a single choice. | A class-side setting naming the history class (`ClyBrowserMorph class>>settingsNavigationHistoryOn:`). | none |
+| SET-02 | Navigation history class (setting) | The setting of HIS-05: one class to choose from. | Comes back with HIS-05. | none |
+| SET-05 | Order of the hierarchy in Vars mode and inherited methods | The two settings do the same as MGP-11, and have the same bug. | As MGP-11, and keep the settings. | `ClySubclassHierarchy class>>settingsOn:`, `isDefaultHierarchyForVariables` and `isDefaultHierarchyForMethodVisibility` with their setters, `invertVariableHierarchy`, `invertMethodVisibilityHierarchy`; the two orders become constants |
+| DEC-04 (part) | Tooltip of a class with its comment | It never shows in today's browser. The rest of DEC-04 stays. | A tooltip on the Spec class rows. | none |
+| CMD-11 | Legacy class annotations (Commander 1 style) | Nothing real uses it in Pharo 15 (27 `<classAnnotation>` pragmas, all in tests except one in `Commander-Activators-TextView`); the package is removed in Pharo 16. | Read the converted annotations through `ClyAnnotationConversion` (package `Commander-Calypso-Compatibility`) when building the command map. | The package `Commander-Calypso-Compatibility` (already in Phase 6) |
 
 ## Counts
 

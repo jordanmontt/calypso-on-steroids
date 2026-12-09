@@ -96,15 +96,15 @@ The second pane: the classes of the selected packages, or a hierarchy around the
 
 ## CLS-09: Find class (M)
 
-**Behaviour.** ⌘F (a shortcut of the whole browser; the method pane has its own find, MTH-06), or "Find class" in the package menu, opens the Spec dialog "Choose class" (Substring, Regexp, Exact, Match case) and selects the chosen class. Today it lists every class of the image (bug B-05); the Spec browser lists only the classes of the selected packages.
+**Behaviour.** ⌘F (a shortcut of the whole browser; the method pane has its own find, MTH-06), or "Find class" in the package menu, opens the Spec dialog "Choose class" (Substring, Regexp, Exact, Match case) and selects the chosen class. It lists the classes of the selected packages and those they extend, or every class when no package is selected (bug B-05, fixed upstream).
 
-**Code.** Catalogue: `ClyFullBrowserGlobalContext` (⌘F), `ClySystemBrowserContext` (menu, shown only in the package pane by `isAvailableInMenuOf:`); `ClyFindClassCommand>>prepareFullExecution` (`context requestSingleClass:`), `executeRefactoring` (`browser selectClass:`).
+**Code.** Catalogue: `ClyFullBrowserGlobalContext` (⌘F), `ClySystemBrowserContext` (menu, shown only in the package pane by `isAvailableInMenuOf:`); `ClyFindClassCommand>>prepareFullExecution` (`context requestSingleClass:fromQuery:`), `executeRefactoring` (`browser selectClass:`).
 
 **Scenarios.**
-- `CLS-09.a` Given package P selected, when I find a class, then the dialog lists only the classes of P (B-05: fails on Morphic today).
+- `CLS-09.a` Given package P selected, when I find a class, then the dialog lists only the classes of P and those it extends (B-05).
 - `CLS-09.b` Given the dialog, when I choose class C, then C is selected in the browser.
 
-**Manual check.** ⌘F (T-09). Checked 2026-11-25, with bug B-05 (every class of the image listed).
+**Manual check.** ⌘F (T-09). Checked 2026-11-25, before the fix of B-05.
 
 ## CLS-10: Drag classes (P)
 

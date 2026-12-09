@@ -20,7 +20,7 @@ Steps of [before-coding.md](before-coding.md). Updated in the commit that starts
 | C3 Command placement parity | not started: the registry compared once with the Morphic browser; the test comes with the first Spec pane | — |
 | D1 Spikes S-1..S-4 | not started; S-1 and S-4 without a Morphic host (D-10) | — |
 | D2 Design notes | not started (needs D1) | — |
-| E1 Bug fixes in shared code (B-04, B-05, B-08..B-11) and the Scopes tool (B-02) | not started | — |
+| E1 Bug fixes in shared code (B-04, B-05, B-08) and the Scopes tool (B-02) | **done** 2026-12-08: every PR is open, three are merged; B-09 dropped with MGP-11, B-10 and B-11 wait for the maintainers | in other repositories: [upstream.md](upstream.md) |
 | E2 Spec issues for confirmed gaps | not started (needs D1) | — |
 
 ## Board
@@ -34,7 +34,7 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | BRW | 10 | 8 | 2 | 0 | reviewed 2026-12-02 | 17 | 0 | 4 of 4 |
 | PKG | 11 | 7 | 4 | 0 | reviewed 2026-11-25 | 10 | 0 | 3 of 3 |
 | CLS | 11 | 8 | 3 | 0 | reviewed 2026-11-25 | 10 | 0 | 3 of 3 |
-| MGP | 11 | 6 | 5 | 0 | reviewed 2026-11-30 | 26 | 0 | 3 of 3 |
+| MGP | 10 | 6 | 4 | 0 | reviewed 2026-11-30 | 23 | 0 | 3 of 3 |
 | MTH | 8 | 4 | 4 | 0 | reviewed 2026-11-30 | 7 | 0 | 3 of 3 |
 | SEL | 6 | 5 | 1 | 0 | reviewed 2026-11-24 | 14 | 14 | 3 of 3 |
 | HIS | 4 | 2 | 2 | 0 | reviewed 2026-11-24 | 11 | 11 | 1 of 1 |
@@ -46,7 +46,7 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | QRY | 1 | 1 | 0 | 0 | reviewed 2026-12-01 | 3 | 0 | 0 of 1 |
 | UPD | 5 | 3 | 2 | 0 | reviewed 2026-12-01 | 7 | 0 | — |
 | ENT | 3 | 3 | 0 | 0 | reviewed 2026-12-01 | 8 | 0 | 1 of 1 |
-| SET | 4 | 0 | 4 | 0 | reviewed 2026-12-01 | 5 | 0 | 1 of 1 |
+| SET | 3 | 0 | 3 | 0 | reviewed 2026-12-01 | 3 | 0 | 1 of 1 |
 
 ### BRW
 
@@ -109,7 +109,6 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | MGP-08 | P | 2 | 0 | done |
 | MGP-09 | P | 1 | 0 | done |
 | MGP-10 | P | 0 | 0 | — |
-| MGP-11 | P | 3 | 0 | — |
 
 ### MTH
 
@@ -259,5 +258,4 @@ Per area: its features by tier (features without a tier, dropped or out of scope
 | SET-01 | P | 2 | 0 | — |
 | SET-03 | P | 1 | 0 | — |
 | SET-04 | P | 0 | 0 | done |
-| SET-05 | P | 2 | 0 | — |
 

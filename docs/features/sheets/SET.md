@@ -2,7 +2,7 @@
 
 Status: **reviewed** 2026-12-01 (SET-04 checked 2026-12-02). Code read on Pharo 15 (sources `b7a73b3`), 2026-12-01.
 
-The settings of the group Code Browsing ▸ Calypso Browser, in the Settings browser. Each is declared by a `<systemsettings>` method and kept on the class side of the class that reads it, so it applies to every browser, and to a new browser or editor, not to the open ones (except SET-05, which changes a shared hierarchy).
+The settings of the group Code Browsing ▸ Calypso Browser, in the Settings browser. Each is declared by a `<systemsettings>` method and kept on the class side of the class that reads it, so it applies to every browser, and to a new browser or editor, not to the open ones.
 
 - The group: `ClyFullBrowserMorph class>>settingsGroupOn:` (`#Calypso`, label "Calypso Browser", parent `#codeBrowsing`); the other settings name it as `parentName: #Calypso`.
 - The Spec browser reads the same settings, so a user's choices carry over; whether it shows them under its own group is to decide when it gets its own setting to become the default browser (ENT-01, plan Phase 5).
@@ -68,22 +68,12 @@ The checkbox itself is `EDT-08.b`.
 
 **Notes.** The delay is in milliseconds, compared with `Time microsecondsSince:` (`* 1000`).
 
-## SET-05: Order of the hierarchy in Vars mode and inherited methods (P)
+## SET-05: Order of the hierarchy in Vars mode and inherited methods (dropped)
 
-**Behaviour.** Two settings, both on by default:
-- "Show variables in standard hierarchical order?": in Vars mode (MGP-05), the classes defining variables are listed from the superclass down; off, from the class up.
-- "Show method visibility classes in standard hierarchical order?": the classes of inherited methods (MGP-03) are listed from the superclass down; off, from the class up.
+**Behaviour.** Two settings, both on by default: "Show variables in standard hierarchical order?" (MGP-05) and "Show method visibility classes in standard hierarchical order?" (MGP-03). On, the classes are listed from the superclass down; off, from the class up.
 
-**Code.** `ClySubclassHierarchy class>>settingsOn:`; `isDefaultHierarchyForVariables:` and `isDefaultHierarchyForMethodVisibility:` invert the shared hierarchy when the value differs (`invertVariableHierarchy`, `invertMethodVisibilityHierarchy`); `hierarchyForVariables`, `hierarchyForMethodVisibility`.
+**Code.** `ClySubclassHierarchy class>>settingsOn:`, `isDefaultHierarchyForVariables:`, `isDefaultHierarchyForMethodVisibility:`.
 
-**Edge cases.** The order inverted with the command of MGP-11 then the setting changed: both write the same state.
+**Scenarios.** None: dropped from the Spec browser.
 
-**Existing tests.** None.
-
-**Scenarios.**
-- `SET-05.a` Given class `B` subclass of `A`, both with instance variables, and the variables setting off, when I select `B` in Vars mode, then `B` is listed before `A`.
-- `SET-05.b` Given the same classes and the setting on, then `A` is listed before `B`.
-
-**Manual check.** None.
-
-**Notes.** The setting and the invert command of MGP-11 change the same class-side state, `ClySubclassHierarchy hierarchyForVariables`; MGP-11's bug B-09 (inverting twice does not restore the order) therefore also touches the setting. Each test must restore the setting it changes.
+**Notes.** Dropped on 2026-12-08 (D-06), after MGP-11, which changes the same state. The settings stay in Pharo until Phase 7. If someone turns one off before that, the order can change in the Spec browser too, with bug B-09.

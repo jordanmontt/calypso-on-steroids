@@ -64,7 +64,7 @@ A computed group is listed only when one of the selected classes' methods belong
 ## MGP-03: Inherited methods (M)
 
 **Behaviour.**
-- Expanding "instance side" lists the selected class and its superclasses (and, with the traits plugin, the traits it uses), indented, from the superclass down (MGP-11 inverts it). Each row has a checkbox instead of an icon; the selected class's box is ticked.
+- Expanding "instance side" lists the selected class and its superclasses (and, with the traits plugin, the traits it uses), indented, from the superclass down. Each row has a checkbox instead of an icon; the selected class's box is ticked.
 - Ticking a superclass adds its methods to the method pane (in italic with their full name, DEC-13.b) and its protocols to this pane. Unticking it removes them. Unticking the last ticked class does nothing.
 - When the classes have superclasses below `Object`, the "instance side" row shows the hierarchy icon and its own checkbox, which shows every inherited method except those of `Object` and `ProtoObject`.
 - Selecting another class shows only that class's methods again.
@@ -118,7 +118,7 @@ A computed group is listed only when one of the selected classes' methods belong
 
 ## MGP-05: "Vars" mode (M)
 
-**Behaviour.** The toolbar's "Methods" and "Vars" radio buttons (under the panes, shown when a class is selected) switch the pane between groups and variables. "Methods" is the default: the protocols and groups of MGP-01 to 04. In "Vars" mode the pane lists "instance side" (all the methods), a "Class variables" group when the classes have class variables (expanding into them), then, for each class defining instance variables (the selected classes and their superclasses), a gray header and its variables, from the superclass down (MGP-11 inverts it). Selecting a variable shows the methods that refer to it. Selecting a method highlights the variables it uses.
+**Behaviour.** The toolbar's "Methods" and "Vars" radio buttons (under the panes, shown when a class is selected) switch the pane between groups and variables. "Methods" is the default: the protocols and groups of MGP-01 to 04. In "Vars" mode the pane lists "instance side" (all the methods), a "Class variables" group when the classes have class variables (expanding into them), then, for each class defining instance variables (the selected classes and their superclasses), a gray header and its variables, from the superclass down. Selecting a variable shows the methods that refer to it. Selecting a method highlights the variables it uses.
 
 **How to trigger.** Click "Vars" in the toolbar.
 
@@ -137,7 +137,7 @@ A computed group is listed only when one of the selected classes' methods belong
 
 **Manual check.** None.
 
-**Notes.** The inventory says the order of the classes is setting SET-05; in the code it is `ClySubclassHierarchy hierarchyForVariables`, the same state that MGP-11 inverts.
+**Notes.** The order of the classes is `ClySubclassHierarchy hierarchyForVariables`. The Spec browser has only this order (MGP-11 and SET-05 are dropped).
 
 ## MGP-06: Variable commands (P)
 
@@ -192,23 +192,12 @@ A computed group is listed only when one of the selected classes' methods belong
 
 **Scenarios.** Covered by `DEC-11.a`.
 
-## MGP-11: Invert hierarchy (P)
+## MGP-11: Invert hierarchy (dropped)
 
-**Behaviour.** "Invert hierarchy", in the Extras submenu of "instance side" and of the variables, reverses the order of the classes: in MGP-03 the class comes before its superclasses, in "Vars" mode its variables come before theirs. The order is kept for every browser and every later session of the image. Inverting again should bring the first order back, but it does not (bug B-09, found by you on 2026-11-30).
+**Behaviour.** "Invert hierarchy", in the Extras submenu of "instance side" and of the variables, reverses the order of the classes: in MGP-03 the class comes before its superclasses, in "Vars" mode its variables come before theirs. Inverting again does not bring the first order back (bug B-09).
 
-**How to trigger.** In "Methods" mode, select a class, right-click "instance side" (the first row of the third pane), then Extras ▸ Invert hierarchy. In "Vars" mode, right-click a variable, then the same.
+**Code.** `ClyInvertMethodVisibilityHierarchyCommand`, `ClyInvertVariableOrderCommand`; `ClySubclassHierarchy class>>invertMethodVisibilityHierarchy`, `invertVariableHierarchy`.
 
-**Code.** `ClyInvertMethodVisibilityHierarchyCommand` (`canBeExecuted` on `ClyInheritedMethodGroup`; `ClySubclassHierarchy invertMethodVisibilityHierarchy`, then `switchToMethodGroups`), `ClyInvertVariableOrderCommand` (on `ClyVariableMethodGroup`; `invertVariableHierarchy`, then `switchToVariables`). Both are registered for both kinds of item with the same label; `canBeExecuted` keeps the right one.
+**Scenarios.** None: dropped from the Spec browser.
 
-**Existing tests.** None.
-
-**Scenarios.**
-- `MGP-11.a` Given B, subclass of A, with "instance side" expanded, when I invert the hierarchy, then B is listed before A.
-- `MGP-11.b` Given "Vars" mode on B, when I invert the hierarchy, then B's variables are listed before A's.
-- `MGP-11.c` Given the hierarchy inverted, when I invert it again, then A is listed before B again. Today it is not (bug B-09, fixed in Calypso in E1).
-
-**Manual check.** None.
-
-**Notes.**
-- B-09: the cause is not found. Each command flips a flag kept in a class variable (`ClySubclassHierarchy class>>invertMethodVisibilityHierarchy`, `ClyClassHierarchy>>inverted`), which reads as a correct toggle; with the traits plugin loaded, the order of the rows comes from `ClyTraitUserHierarchy class>>hierarchyForMethodVisibility`, which combines that flag with a trait hierarchy. The test of `MGP-11.c` will show where it breaks.
-- The order is class state shared by every browser, as the package filter (FLT-01): a test that inverts it must put it back.
+**Notes.** Dropped on 2026-12-03 (D-06), see the [inventory](../README.md#dropped-features). The two commands stay in Calypso's registry until Phase 7, so the Spec browser must leave them out, and C3 must not expect them.
