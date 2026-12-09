@@ -218,7 +218,7 @@ CosCommandCatalogue >> writeRegeneratingOn: aStream [
 		lf;
 		lf;
 		nextPutAll:
-			'Every week, the CI workflow "Command catalogue" runs `CosCommandCatalogueCheck`, which fails and lists the changed lines when this file no longer matches the latest Pharo 15. The build does not depend on it.';
+			'The build runs `CosCommandCatalogueCheck`, which fails and lists the changed lines when this file no longer matches the latest Pharo 15; the CI workflow "Command catalogue" runs it every week too. When it fails, regenerate this file.';
 		lf
 ]
 

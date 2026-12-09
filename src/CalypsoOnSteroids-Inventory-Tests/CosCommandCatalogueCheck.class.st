@@ -1,5 +1,5 @@
 "
-I fail when the commands of Calypso no longer match the committed catalogue, and list the lines that changed. CI runs me weekly, apart from the build: Calypso changes in Pharo 15 builds on its own, and that must not break our build.
+I fail when the commands of Calypso no longer match the committed catalogue, and list the lines that changed. The build runs me, so a command added or changed in Calypso fails it until the catalogue is regenerated; CI also runs me every week, for the weeks without a push.
 "
 Class {
 	#name : 'CosCommandCatalogueCheck',
