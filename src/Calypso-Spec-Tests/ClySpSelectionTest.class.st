@@ -65,6 +65,59 @@ ClySpSelectionTest >> testGroupAndMethodPanesShowTheSelectedClass [
 ]
 
 { #category : 'tests - Desired selection' }
+ClySpSelectionTest >> testLastMethodTheUserSelectedReplacesTheEarlierOne [
+	"The user selects x in one class, and then y in the other"
+
+	| class otherClass |
+	class := self newClassWithMethods: #( #x #y ).
+	otherClass := self newClassWithMethods: #( #x #y ).
+	browser openOnClass: class.
+	browser selectMethod: class >> #x.
+	browser selectClass: otherClass.
+	self assert: browser selectedMethods equals: { (otherClass >> #x) }.
+	browser selectMethods: { (otherClass >> #y) }.
+
+	browser selectClass: class.
+
+	self assert: browser selectedMethods equals: { (class >> #y) }
+]
+
+{ #category : 'tests - Selection survives item changes' }
+ClySpSelectionTest >> testMethodAddedElsewhereIsNotSelectedByItsName [
+	"The user stays on the same class and did not ask for the new method, so it is not selected"
+
+	| class otherClass |
+	class := self newClassWithMethods: #( #x #y ).
+	otherClass := self newClassWithMethods: #( #x ).
+	browser openOnClass: class.
+	browser selectMethods: { (class >> #x). (class >> #y) }.
+	browser selectClass: otherClass.
+
+	browser changeSystemBy: [ otherClass compile: 'y ^ nil' ].
+
+	self assert: (browser shownMethods includes: otherClass >> #y).
+	self assert: browser selectedMethods equals: { (otherClass >> #x) }
+]
+
+{ #category : 'tests - Selection survives item changes' }
+ClySpSelectionTest >> testMethodAddedElsewhereSelectsNothingWhenNothingIsSelected [
+	"The user selected x in another class, but this class had no x when the user clicked it"
+
+	| class otherClass |
+	class := self newClassWithMethods: #( #x ).
+	otherClass := self newClassWithMethods: #( #y ).
+	browser openOnClass: class.
+	browser selectMethod: class >> #x.
+	browser selectClass: otherClass.
+	self assert: browser selectedMethods isEmpty.
+
+	browser changeSystemBy: [ otherClass compile: 'x ^ nil' ].
+
+	self assert: (browser shownMethods includes: otherClass >> #x).
+	self assert: browser selectedMethods isEmpty
+]
+
+{ #category : 'tests - Desired selection' }
 ClySpSelectionTest >> testMethodComesBackAfterARoundTripToTheClassSide [
 
 	browser openOnClass: ClyClass1FromP1Mock.
@@ -86,6 +139,21 @@ ClySpSelectionTest >> testMethodPaneShowsOnlyTheMethodsOfTheSelectedProtocol [
 	browser selectProtocolNamed: 'beta'.
 
 	self assert: browser shownMethods asArray equals: { (class >> #b) }
+]
+
+{ #category : 'tests - Desired selection' }
+ClySpSelectionTest >> testNoMethodIsSelectedInTheNextClassAfterADeselection [
+
+	| class otherClass |
+	class := self newClassWithMethods: #( #x ).
+	otherClass := self newClassWithMethods: #( #x ).
+	browser openOnClass: class.
+	browser selectMethod: class >> #x.
+	browser selectMethods: #(  ).
+
+	browser selectClass: otherClass.
+
+	self assert: browser selectedMethods isEmpty
 ]
 
 { #category : 'tests - Desired selection' }
@@ -139,6 +207,21 @@ ClySpSelectionTest >> testProtocolOfTheSelectedMethodIsHighlighted [
 	self assert: browser selectedProtocolNames isEmpty
 ]
 
+{ #category : 'tests - Selection survives item changes' }
+ClySpSelectionTest >> testRemovingOneOfSeveralSelectedMethodsKeepsTheOthers [
+
+	| class |
+	class := self newClassWithMethods: #( #x #y #z ).
+	browser openOnClass: class.
+	browser selectMethods: { (class >> #x). (class >> #y) }.
+
+	browser changeSystemBy: [ class removeSelector: #y ].
+	self assert: browser selectedMethods equals: { (class >> #x) }.
+
+	browser changeSystemBy: [ class compile: 'y ^ nil' ].
+	self assert: browser selectedMethods asSet equals: { (class >> #x). (class >> #y) } asSet
+]
+
 { #category : 'tests - Desired selection' }
 ClySpSelectionTest >> testSameSelectorStaysSelectedWhenChangingClass [
 	"Lets the user compare the implementations of one selector along a hierarchy"
@@ -182,6 +265,42 @@ ClySpSelectionTest >> testSelectionIsDroppedWhenTheMethodIsRemovedElsewhere [
 ]
 
 { #category : 'tests - Selection survives item changes' }
+ClySpSelectionTest >> testSelectionOfTheSameSelectorComesBackWhenTheMethodIsCompiledAgain [
+	"The user selected x in another class, so the browser selects the x of this class"
+
+	| class otherClass |
+	class := self newClassWithMethods: #( #x ).
+	otherClass := self newClassWithMethods: #( #x #y ).
+	browser openOnClass: class.
+	browser selectMethod: class >> #x.
+	browser selectClass: otherClass.
+	browser changeSystemBy: [ otherClass removeSelector: #x ].
+	self assert: browser selectedMethods isEmpty.
+
+	browser changeSystemBy: [ otherClass compile: 'x ^ nil' ].
+
+	self assert: browser selectedMethods equals: { (otherClass >> #x) }
+]
+
+{ #category : 'tests - Selection survives item changes' }
+ClySpSelectionTest >> testSelectionOfTheSameSelectorSurvivesAMethodAddedElsewhere [
+	"The user selected x in another class, so the browser selects the x of this class"
+
+	| class otherClass |
+	class := self newClassWithMethods: #( #x ).
+	otherClass := self newClassWithMethods: #( #x #y ).
+	browser openOnClass: class.
+	browser selectMethod: class >> #x.
+	browser selectClass: otherClass.
+	self assert: browser selectedMethods equals: { (otherClass >> #x) }.
+
+	browser changeSystemBy: [ otherClass compile: 'z ^ nil' ].
+
+	self assert: (browser shownMethods includes: otherClass >> #z).
+	self assert: browser selectedMethods equals: { (otherClass >> #x) }
+]
+
+{ #category : 'tests - Selection survives item changes' }
 ClySpSelectionTest >> testSelectionSurvivesAMethodAddedElsewhere [
 
 	| class |
@@ -201,10 +320,58 @@ ClySpSelectionTest >> testSelectorComesBackAfterAClassWithoutIt [
 	browser openOnClass: ClyClass1FromP1Mock.
 	browser selectMethod: ClyClass1FromP1Mock >> #tag1Method1.
 
-	"Unselects the class"
 	browser selectClass: ClyClass2FromP1Mock.
 	self assert: browser selectedMethods isEmpty.
 
 	browser selectClass: ClySubclassN1OfClass1FromP1Mock.
 	self assert: browser selectedMethods equals: { (ClySubclassN1OfClass1FromP1Mock >> #tag1Method1) }
+]
+
+{ #category : 'tests - Desired selection' }
+ClySpSelectionTest >> testSeveralSelectorsStaySelectedWhenChangingClass [
+
+	| class otherClass |
+	class := self newClassWithMethods: #( #x #y ).
+	otherClass := self newClassWithMethods: #( #x #y #z ).
+	browser openOnClass: class.
+	browser selectMethods: { (class >> #x). (class >> #y) }.
+
+	browser selectClass: otherClass.
+
+	self assert: browser selectedMethods asSet equals: { (otherClass >> #x). (otherClass >> #y) } asSet
+]
+
+{ #category : 'tests - Selection survives item changes' }
+ClySpSelectionTest >> testUsersMethodComesBackWhenItIsCompiledAgainAfterARoundTrip [
+	"The method is removed while the user looks at another class"
+
+	| class otherClass |
+	class := self newClassWithMethods: #( #x ).
+	otherClass := self newClassWithMethods: #( #x ).
+	browser openOnClass: class.
+	browser selectMethod: class >> #x.
+	browser selectClass: otherClass.
+	browser changeSystemBy: [ class removeSelector: #x ].
+	browser selectClass: class.
+	self assert: browser selectedMethods isEmpty.
+
+	browser changeSystemBy: [ class compile: 'x ^ nil' ].
+
+	self assert: browser selectedMethods equals: { (class >> #x) }
+]
+
+{ #category : 'tests - Desired selection' }
+ClySpSelectionTest >> testUsersMethodComesBackWhenReturningToItsClass [
+
+	| class otherClass |
+	class := self newClassWithMethods: #( #x ).
+	otherClass := self newClassWithMethods: #( #x ).
+	browser openOnClass: class.
+	browser selectMethod: class >> #x.
+	browser selectClass: otherClass.
+	self assert: browser selectedMethods equals: { (otherClass >> #x) }.
+
+	browser selectClass: class.
+
+	self assert: browser selectedMethods equals: { (class >> #x) }
 ]

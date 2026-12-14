@@ -46,6 +46,15 @@ ClySpBrowserTest >> newClassWithProtocols [
 ]
 
 { #category : 'private' }
+ClySpBrowserTest >> newSubclassOf: aClass withMethods: selectors [
+
+	| class |
+	class := factory make: [ :builder | builder superclass: aClass ].
+	selectors do: [ :each | class compile: each , ' ^ nil' ].
+	^ class
+]
+
+{ #category : 'private' }
 ClySpBrowserTest >> newTestClass [
 
 	| class |
