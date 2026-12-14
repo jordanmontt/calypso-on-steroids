@@ -144,18 +144,16 @@ The scenarios below use fixture classes built by the tests (`factory newClass` a
 
 ## DEC-08: Deprecated items (P)
 
-**Behaviour.** Deprecated methods, and the deprecated group, are struck out.
+**Behaviour.** Deprecated packages, classes and methods, and the deprecated group, are struck out. A package is deprecated when its manifest says so, and then its classes are too. A class can also be deprecated alone.
 
-**Code.** `ClyDeprecatedItemTableDecorator` (for items marked `ClyDeprecatedItemTag`, registered for every system browser context), `ClyDeprecatedMethodsQuery>>decorateMethodGroupTableCell:of:`.
+**Code.** `ClyDeprecatedItemTableDecorator` (for items marked `ClyDeprecatedItemTag` by `ClyDeprecationEnvironmentPlugin`, registered for every system browser context), `ClyDeprecatedMethodsQuery>>decorateMethodGroupTableCell:of:`.
 
 **Existing tests.** None on the style.
 
 **Scenarios.**
-- `DEC-08.a` Given a method sending `deprecated:`, then it is struck out.
+- `DEC-08.a` Given a method sending `deprecated:`, a deprecated class and a deprecated package, then each is struck out.
 
 **Manual check.** None.
-
-**Notes.** The inventory says "packages, groups, methods": the decorator applies to any item marked deprecated; in the image only methods and the deprecated group are marked.
 
 ## DEC-09: Method markers (P)
 

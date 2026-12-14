@@ -200,7 +200,7 @@ The 398 entries are in [command-catalogue.md](command-catalogue.md). Command *be
 | DEC-05 | Abstract in italic (+ icon on methods) | `ClyAbstract*TableDecorator` | click | P |
 | DEC-06 | Uncommented class icon; comment icon | `ClyUncommentedItemTableDecorator`, `ClyClassCommentTableDecorator` | code | P |
 | DEC-07 | Override arrows | `ClyOverriddenMethodTableDecorator` | click | P |
-| DEC-08 | Deprecated struck out (packages, groups, methods) | `ClyDeprecatedItemTableDecorator` | click | P |
+| DEC-08 | Deprecated struck out (packages, classes, groups, methods) | `ClyDeprecatedItemTableDecorator` | click | P |
 | DEC-09 | FFI, flag, halt, trait, undeclared markers | `ClyFFI…`, `ClyFlag…`, `ClyHalt…`, `ClyTrait…`, `ClyUndeclared…` | click (flag) | P |
 | DEC-10 | Bold on class side | `ClyClassSideBoldTableDecorator` | click | M |
 | DEC-11 | "see class side" button | `ClyClassSideLinkTableDecorator` | code | P |
