@@ -19,7 +19,7 @@ Steps of [before-coding.md](before-coding.md). Updated in the commit that starts
 | C2 Morphic driver and first scenarios | **closed** 2026-12-02: the driver, and the SEL, HIS and TAB scenarios green (PR 0.7 merged), frozen; the rest replaced by tests in Calypso's packages (T-11) | `cb8c64f` … `ae02d54` |
 | C3 Command placement parity | not started: the registry compared once with the Morphic browser; the test comes with the first Spec pane | — |
 | D1 Spikes S-1..S-4 | not started; S-1 and S-4 without a Morphic host (D-10) | — |
-| D2 Design notes | not started (needs D1) | — |
+| D2 Design notes | **in progress**: [R-02](design/R-02.md) implemented, its Pharo PR is open; the others need D1 | — |
 | E1 Bug fixes in shared code (B-04, B-05, B-08) and the Scopes tool (B-02) | **done** 2026-12-08: every PR is open, three are merged; B-09 dropped with MGP-11, B-10 and B-11 wait for the maintainers | in other repositories: [upstream.md](upstream.md) |
 | E2 Spec issues for confirmed gaps | not started (needs D1) | — |
 

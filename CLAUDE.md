@@ -31,7 +31,7 @@ Pharo 15 image in `/Users/sebas/Documents/PharoCliImages/calypso-on-steroids`, w
 | How the browser behaves today, bugs, manual checks | [docs/features/walkthrough.md](docs/features/walkthrough.md) |
 | How Calypso works | [docs/calypso-architecture.md](docs/calypso-architecture.md) |
 | A command, shortcut, tab or decorator | [docs/features/command-catalogue.md](docs/features/command-catalogue.md) (search it, don't read it whole) |
-| A Calypso refactoring | [docs/pain-points.md](docs/pain-points.md) |
+| A Calypso refactoring | [docs/pain-points.md](docs/pain-points.md), then its design note in `docs/design/` |
 | A Spec limitation | [docs/spec-gaps.md](docs/spec-gaps.md), then [docs/workarounds.md](docs/workarounds.md) |
 | Tests | [docs/testing-plan.md](docs/testing-plan.md), [docs/progress.md](docs/progress.md) |
 | Rules for code, commits, docs | [docs/coding-guidelines.md](docs/coding-guidelines.md) |
