@@ -113,7 +113,7 @@ Closed on 2026-12-02, after talking with the Pharo maintainers: the Morphic driv
 
 ### D1. Spikes S-1 to S-4
 
-Throw-away code on branches that are never merged. Each ends with a note in `docs/spikes/` (what was tried, what worked, measurements, screenshots, the upstream issues to open, the recommendation).
+Experiments: their code is kept in calypso-on-steroids, in the spike packages, and never goes to Pharo (decided 2026-12-14; only the Spec browser and its tests go to Pharo). Each ends with a note in `docs/spikes/` (what was tried, what worked, measurements, screenshots, the upstream issues to open, the recommendation).
 
 | Spike | Question | Feeds |
 |---|---|---|
