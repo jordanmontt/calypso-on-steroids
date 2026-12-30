@@ -8,8 +8,6 @@ SmalltalkCISpec {
     }
   ],
   #testing : {
-    #include : {
-      #classes : [ #CosCommandCatalogueCheck ]
-    }
+    #classes : [ #CosCommandCatalogueCheck ]
   }
 }
